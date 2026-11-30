@@ -77,6 +77,6 @@ LacosSolidarios/
 │   └── minilogo.svg                 # Versão vetorial reduzida do logotipo (SVG)
 ├── js/
 │   └── script.js                    # Scripts de interatividade e armazenamento local
-├── paginas/                         # Páginas secundárias da aplicação
+├── html/                            # Páginas secundárias da aplicação
 ├── index.html                       # Página inicial
 └── README.md                        # Documentação do repositório
