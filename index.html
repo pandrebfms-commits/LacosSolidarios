@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laços Solidários - Início</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Montserrat:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style_index.css" />
+  <script src="https://unpkg.com/feather-icons"></script>
+</head>
+
+<body>
+
+  <header class="topo">
+    <div class="container topo-conteudo">
+      <a href="index.html" class="logo">
+        <img src="imgs/logo_fundo_transparente.png" alt="Logo Laços Solidários" width="40" height="40" />
+        <span class="logo-nome">Laços <span class="logo-sub">Solidários</span></span>
+      </a>
+
+      <nav class="menu">
+        <a href="index.html" class="ativo">Início</a>
+        <a href="html/pedidos.html">Pedidos</a>
+        <a href="html/doacoes.html">Doações</a>
+        <a href="html/voluntariado.html">Voluntariado</a>
+        <a href="html/ongs.html">ONGs</a>
+        <a href="html/sobre.html">Sobre</a>
+      </nav>
+
+      <div class="topo-acoes">
+        <button type="button" class="btn-icone-topo" aria-label="Notificações"
+          onclick="mostrarMensagem('Notificações')">
+          <i data-feather="bell"></i>
+          <span class="ponto-notificacao"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Banner principal -->
+    <section id="inicio" class="banner">
+      <span class="etiqueta">
+        <span class="ponto-laranja"></span>
+        REDE SOLIDÁRIA ATIVA
+      </span>
+
+      <h1>Pequenos gestos, grandes transformações.</h1>
+      <p>
+        Conectamos quem precisa de apoio emergencial a vizinhos e entidades
+        prontos para estender a mão com respeito e carinho.
+      </p>
+
+      <div class="botoes-banner">
+        <button class="btn btn-laranja" onclick="mostrarMensagem('Pedir Ajuda')">
+          <i data-feather="alert-circle"></i>
+          Pedir Ajuda
+        </button>
+        <button class="btn btn-roxo-claro" onclick="mostrarMensagem('Quero Ajudar')">
+          <i data-feather="heart" class="icone-coracao-laranja"></i>
+          Quero Ajudar
+        </button>
+      </div>
+    </section>
+
+    <!-- Localização e busca -->
+    <section class="busca-secao">
+      <div class="busca-topo">
+        <span class="busca-local">
+          <i data-feather="navigation"></i>
+          Buscando em: <strong>São Paulo, SP</strong>
+        </span>
+        <span class="busca-raio">Raio: 5 km</span>
+      </div>
+
+      <div class="busca-campo">
+        <i data-feather="search"></i>
+        <input type="text" id="campoBusca" placeholder="O que você precisa doar ou solicitar?"
+          aria-label="Buscar pedidos ou doações" />
+        <button class="busca-btn-filtro" type="button" aria-label="Filtrar resultados"
+          onclick="mostrarMensagem('Filtros')">
+          <i data-feather="sliders"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- Categorias -->
+    <section id="doacoes" class="secao">
+      <div class="secao-cabecalho">
+        <h2>Categorias</h2>
+        <a href="html/pedidos.html" class="link-ver-todas">Ver todas <i data-feather="chevron-right"></i></a>
+      </div>
+
+      <div class="grid-categorias">
+        <div class="card-categoria">
+          <div class="icone-categoria icone-roxo">
+            <i data-feather="shopping-bag"></i>
+          </div>
+          <h3>Alimentos</h3>
+          <p>Cestas básicas</p>
+        </div>
+
+        <div class="card-categoria">
+          <div class="icone-categoria icone-roxo">
+            <i data-feather="archive"></i>
+          </div>
+          <h3>Agasalhos</h3>
+          <p>Roupas e frio</p>
+        </div>
+
+        <div class="card-categoria">
+          <div class="icone-categoria icone-laranja">
+            <i data-feather="plus-circle"></i>
+          </div>
+          <h3>Saúde</h3>
+          <p>Remédios</p>
+        </div>
+
+        <div class="card-categoria">
+          <div class="icone-categoria icone-roxo">
+            <i data-feather="home"></i>
+          </div>
+          <h3>Apoio Lar</h3>
+          <p>Móveis e itens</p>
+        </div>
+
+        <div class="card-categoria">
+          <div class="icone-categoria icone-roxo">
+            <i data-feather="users"></i>
+          </div>
+          <h3>Voluntários</h3>
+          <p>Tempo e ação</p>
+        </div>
+
+        <div class="card-categoria">
+          <div class="icone-categoria icone-laranja">
+            <i data-feather="briefcase"></i>
+          </div>
+          <h3>ONGs Locais</h3>
+          <p>Parceiros</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pedidos urgentes -->
+    <section id="pedidos" class="secao">
+      <div class="secao-cabecalho">
+        <h2 class="titulo-com-ponto">
+          <span class="ponto-laranja"></span>
+          Pedidos Urgentes Próximos
+        </h2>
+        <span class="badge-novos">3 novos</span>
+      </div>
+
+      <div class="grid-pedidos">
+        <article class="card-pedido">
+          <div class="pedido-cabecalho-img">
+            <div class="pedido-thumb">
+              <img src="imgs/Fraldas e Leite em Pó Especial.jpg"
+                alt="Fraldas descartáveis e lata de leite em pó especial" />
+            </div>
+
+            <div class="pedido-cabecalho-info">
+              <div class="pedido-topo">
+                <span class="urgencia-tag urgencia-tag-laranja">URGÊNCIA ALTA</span>
+                <span class="badge-prazo">Falta 1 dia</span>
+              </div>
+              <h3>Fraldas e Leite em Pó Especial</h3>
+            </div>
+          </div>
+
+          <p>
+            Mãe de gêmeos recém-nascidos sem renda fixa necessita de latas de
+            leite fórmula e fraldas descartáveis P/M.
+          </p>
+
+          <p class="local">
+            <i data-feather="map-pin"></i>
+            Vila Mariana, São Paulo (aprox. 1.2 km)
+          </p>
+
+          <div class="progresso-bloco">
+            <div class="progresso-info">
+              <span>Meta: 8 latas</span>
+              <span class="progresso-percentual">5 doadas (62%)</span>
+            </div>
+            <div class="barra-fundo">
+              <div class="barra-preenchimento barra-roxa" style="width: 62%;"></div>
+            </div>
+          </div>
+
+          <div class="pedido-rodape">
+            <span class="verificado">
+              <span class="selo-verificado-icone">
+                <i data-feather="check"></i>
+              </span>
+              Verificado por Assistente Social
+            </span>
+            <button class="btn btn-laranja btn-ajuda-card" onclick="oferecerAjuda('Fraldas e Leite em Pó Especial')">
+              Oferecer Ajuda
+            </button>
+          </div>
+        </article>
+
+        <article class="card-pedido">
+          <div class="pedido-cabecalho-img">
+            <div class="pedido-thumb">
+              <img src="imgs/Alimentos Não Perecíveis p Família.jpg" alt="Cesta de alimentos não perecíveis" />
+            </div>
+
+            <div class="pedido-cabecalho-info">
+              <div class="pedido-topo">
+                <span class="urgencia urgencia-roxa">CESTA BÁSICA</span>
+                <span class="badge-neutro">Aguardando</span>
+              </div>
+              <h3>Alimentos Não Perecíveis p/ Família</h3>
+            </div>
+          </div>
+
+          <p>
+            Família de 5 pessoas desalojada por fortes chuvas na região baixa.
+            Precisando de arroz, feijão, óleo e água.
+          </p>
+
+          <p class="local">
+            <i data-feather="map-pin"></i>
+            Saúde, São Paulo (aprox. 2.4 km)
+          </p>
+
+          <div class="progresso-bloco">
+            <div class="progresso-info">
+              <span>Meta: 1 Kit Familiar</span>
+              <span class="progresso-percentual laranja">0% iniciado</span>
+            </div>
+            <div class="barra-fundo">
+              <div class="barra-preenchimento barra-laranja" style="width: 8%;"></div>
+            </div>
+          </div>
+
+          <div class="pedido-rodape">
+            <span class="verificado">
+              <span class="selo-verificado-icone">
+                <i data-feather="check"></i>
+              </span>
+              Validado por Associação Bairro
+            </span>
+            <button class="btn btn-laranja btn-ajuda-card"
+              onclick="oferecerAjuda('Alimentos Não Perecíveis p/ Família')">
+              Oferecer Ajuda
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+    
+    <!-- Indicadores de impacto -->
+    <section class="secao">
+      <div class="impacto-box">
+        <span class="impacto-tag">NOSSA FORÇA COLETIVA</span>
+        <h2>Impacto em Tempo Real</h2>
+        <p class="impacto-subtitulo">
+          Transparência e dedicação transformando nossa vizinhança todo dia.
+        </p>
+
+        <div class="grid-impacto">
+          <div class="card-impacto">
+            <div class="icone-impacto icone-roxo">
+              <i data-feather="user-check"></i>
+            </div>
+            <span class="impacto-numero">+1.420</span>
+            <p>Famílias acolhidas</p>
+          </div>
+
+          <div class="card-impacto">
+            <div class="icone-impacto icone-laranja">
+              <i data-feather="heart"></i>
+            </div>
+            <span class="impacto-numero">+350</span>
+            <p>Voluntários ativos</p>
+          </div>
+
+          <div class="card-impacto">
+            <div class="icone-impacto icone-roxo">
+              <i data-feather="gift"></i>
+            </div>
+            <span class="impacto-numero">+8.900 kg</span>
+            <p>Alimentos entregues</p>
+          </div>
+
+          <div class="card-impacto">
+            <div class="icone-impacto icone-laranja">
+              <i data-feather="check-square"></i>
+            </div>
+            <span class="impacto-numero">42</span>
+            <p>ONGs parceiras</p>
+          </div>
+        </div>
+
+        <p class="impacto-rodape">
+          <i data-feather="activity"></i>
+          Atualizado a cada nova doação confirmada
+        </p>
+      </div>
+    </section>
+
+    <!-- Ponto solidário -->
+    <section class="secao">
+      <div class="card-ponto-solidario">
+        <div class="ponto-info">
+          <div class="icone-categoria icone-roxo">
+            <i data-feather="map"></i>
+          </div>
+          <div>
+            <h3>Seja um Ponto Solidário</h3>
+            <p>Receba agasalhos e doações em seu comércio.</p>
+          </div>
+        </div>
+
+        <button class="btn btn-roxo" onclick="mostrarMensagem('Cadastrar Ponto Solidário')">
+          Cadastrar
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="rodape">
+    <p>Laços Solidários &copy; 2026 — Pequenos gestos, grandes transformações.</p>
+  </footer>
+
+  <!-- Navegação fixa inferior (mobile) -->
+  <nav class="nav-mobile" aria-label="Navegação principal mobile">
+    <a href="index.html" class="ativo">
+      <i data-feather="home"></i>
+      <span>Início</span>
+    </a>
+    <a href="html/pedidos.html">
+      <i data-feather="alert-circle"></i>
+      <span>Pedidos</span>
+    </a>
+    <a href="html/doacoes.html">
+      <i data-feather="gift"></i>
+      <span>Doações</span>
+    </a>
+    <a href="html/voluntariado.html">
+      <i data-feather="heart"></i>
+      <span>Voluntariado</span>
+    </a>
+    <a href="html/ongs.html">
+      <i data-feather="book-open"></i>
+      <span>ONGs</span>
+    </a>
+    <a href="html/sobre.html">
+      <i data-feather="info"></i>
+      <span>Sobre</span>
+    </a>
+  </nav>
+
+  <script src="js/script.js" defer></script>
+</body>
+
+</html>

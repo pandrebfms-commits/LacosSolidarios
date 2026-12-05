@@ -1,0 +1,97 @@
+/* Estilos exclusivos da tela de Pedidos */
+
+.btn-banner-cheio {
+    width: 100%;
+}
+
+.busca-pill {
+    border-radius: 999px;
+    padding: 12px 18px;
+}
+
+.secao-lista-pedidos {
+    margin-top: 22px;
+}
+
+/* Chips de filtro rápido */
+.filtros-rapidos {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 14px 0 4px;
+    scrollbar-width: none;
+}
+
+.filtros-rapidos::-webkit-scrollbar {
+    display: none;
+}
+
+.chip-filtro {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 1px solid var(--cor-borda);
+    background-color: var(--cor-branco);
+    color: var(--cor-texto-principal);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.chip-filtro:hover {
+    border-color: var(--cor-roxo-principal);
+}
+
+.chip-filtro.chip-urgente {
+    background-color: var(--cor-laranja-claro);
+    border-color: transparent;
+    color: var(--cor-laranja-acao);
+}
+
+.chip-filtro.ativo {
+    background-color: var(--cor-roxo-principal);
+    border-color: var(--cor-roxo-principal);
+    color: var(--cor-branco);
+}
+
+/* Topo dos cards do mural (foto + tag à esquerda, prazo à direita) */
+.pedido-topo-mural {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.pedido-topo-esquerda {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.pedido-topo-mural .badge-neutro {
+    border-radius: 999px;
+    border: none;
+    color: var(--cor-texto-secundario);
+}
+
+/* Caixa lilás da barra de progresso */
+.progresso-caixa {
+    background-color: var(--cor-lilas-suave);
+    border-radius: 14px;
+    padding: 12px 14px;
+}
+
+.progresso-caixa .barra-fundo {
+    background-color: var(--cor-lilas-claro);
+}
+
+@media (min-width: 768px) {
+    .btn-banner-cheio {
+        width: auto;
+    }
+}
