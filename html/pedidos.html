@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Laços Solidários - Pedidos de Ajuda</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Montserrat:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet" />
+
+    <link rel="stylesheet" href="../css/style_index.css" />
+    <script src="https://unpkg.com/feather-icons"></script>
+</head>
+
+<body>
+
+    <header class="topo">
+        <div class="container topo-conteudo">
+            <a href="../index.html" class="logo">
+                <img src="../imgs/logo_fundo_transparente.png" alt="Logo Laços Solidários" />
+                <span class="logo-nome">Laços <span class="logo-sub">Solidários</span></span>
+            </a>
+
+            <nav class="menu">
+                <a href="../index.html">Início</a>
+                <a href="pedidos.html" class="ativo">Pedidos</a>
+                <a href="doacoes.html">Doações</a>
+                <a href="voluntariado.html">Voluntariado</a>
+                <a href="ongs.html">ONGs</a>
+                <a href="sobre.html">Sobre</a>
+            </nav>
+
+            <div class="topo-acoes">
+                <button type="button" class="btn-icone-topo" aria-label="Notificações"
+                    onclick="mostrarMensagem('Notificações')">
+                    <i data-feather="bell"></i>
+                    <span class="ponto-notificacao"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- Banner da página -->
+        <section class="banner banner-pedidos">
+            <span class="etiqueta">
+                <span class="ponto-laranja"></span>
+                MURAL COMUNITÁRIO
+            </span>
+
+            <h1>Pedidos de Ajuda</h1>
+            <p>
+                Veja solicitações urgentes perto de você ou publique um pedido de apoio.
+            </p>
+
+            <div class="botoes-banner">
+                <button class="btn btn-laranja btn-banner-cheio" onclick="mostrarMensagem('Pedir Ajuda')">
+                    <i data-feather="volume-2"></i>
+                    Publicar Pedido
+                </button>
+            </div>
+        </section>
+
+        <!-- Localização, busca e filtros -->
+        <section class="busca-secao">
+            <div class="busca-topo">
+                <span class="busca-local">
+                    <i data-feather="navigation"></i>
+                    Buscando em: <strong>São Paulo, SP</strong>
+                </span>
+                <span class="busca-raio">Raio: 5 km</span>
+            </div>
+
+            <div class="busca-campo busca-pill">
+                <i data-feather="search"></i>
+                <input type="text" id="campoBusca" placeholder="Buscar por item, bairro ou necessidade..."
+                    aria-label="Buscar pedidos de ajuda" />
+                <button class="busca-btn-filtro" type="button" aria-label="Filtrar resultados"
+                    onclick="mostrarMensagem('Filtros')">
+                    <i data-feather="sliders"></i>
+                </button>
+            </div>
+
+            <div class="filtros-rapidos" role="group" aria-label="Filtrar pedidos por categoria">
+                <button type="button" class="chip-filtro ativo" data-filtro="todos">Todos</button>
+                <button type="button" class="chip-filtro chip-urgente" data-filtro="urgentes">Urgentes</button>
+                <button type="button" class="chip-filtro" data-filtro="alimentos">Alimentos</button>
+                <button type="button" class="chip-filtro" data-filtro="agasalhos">Agasalhos</button>
+                <button type="button" class="chip-filtro" data-filtro="idosos">Apoio a Idosos</button>
+            </div>
+        </section>
+
+        <!-- Lista de pedidos -->
+        <section id="pedidos" class="secao secao-lista-pedidos">
+            <div class="grid-pedidos" id="listaPedidos">
+
+                <article class="card-pedido" data-categoria="urgentes saude">
+                    <div class="pedido-topo-mural">
+                        <div class="pedido-topo-esquerda">
+                            <div class="pedido-thumb">
+                                <img src="../imgs/Fraldas e Leite em Pó Especial.jpg"
+                                    alt="Fraldas descartáveis e lata de leite em pó especial" />
+                            </div>
+                            <span class="urgencia-tag urgencia-tag-laranja">URGÊNCIA ALTA</span>
+                        </div>
+                        <span class="badge-prazo">Falta 1 dia</span>
+                    </div>
+
+                    <h3>Fraldas e Leite em Pó Especial</h3>
+                    <p>
+                        Mãe solo com gêmeos recém-nascidos precisa de apoio urgente para completar a alimentação da
+                        família.
+                    </p>
+
+                    <p class="local">
+                        <i data-feather="map-pin"></i>
+                        Vila Mariana, São Paulo (aprox. 1.2 km)
+                    </p>
+
+                    <div class="progresso-bloco progresso-caixa">
+                        <div class="progresso-info">
+                            <span>Meta: 8 latas</span>
+                            <span class="progresso-percentual">5 doadas (62%)</span>
+                        </div>
+                        <div class="barra-fundo">
+                            <div class="barra-preenchimento barra-roxa" style="width: 62%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="pedido-rodape">
+                        <span class="verificado">
+                            <span class="selo-verificado-icone">
+                                <i data-feather="check"></i>
+                            </span>
+                            Verificado por Assistente Social
+                        </span>
+                        <button class="btn btn-laranja btn-ajuda-card"
+                            onclick="oferecerAjuda('Fraldas e Leite em Pó Especial')">
+                            Oferecer Ajuda
+                        </button>
+                    </div>
+                </article>
+
+                <article class="card-pedido" data-categoria="alimentos urgentes">
+                    <div class="pedido-topo-mural">
+                        <div class="pedido-topo-esquerda">
+                            <div class="pedido-thumb">
+                                <img src="../imgs/Alimentos Não Perecíveis p Família.jpg"
+                                    alt="Cesta de alimentos não perecíveis" />
+                            </div>
+                            <span class="urgencia-tag urgencia-tag-roxa">CESTA BÁSICA</span>
+                        </div>
+                        <span class="badge-neutro">Aguardando</span>
+                    </div>
+
+                    <h3>Alimentos Não Perecíveis p/ Família</h3>
+                    <p>
+                        Família de 5 pessoas em situação de vulnerabilidade temporária solicita itens básicos de
+                        despensa.
+                    </p>
+
+                    <p class="local">
+                        <i data-feather="map-pin"></i>
+                        Saúde, São Paulo (aprox. 2.4 km)
+                    </p>
+
+                    <div class="progresso-bloco progresso-caixa">
+                        <div class="progresso-info">
+                            <span>Meta: 1 Kit Familiar</span>
+                            <span class="progresso-percentual laranja">0% iniciado</span>
+                        </div>
+                        <div class="barra-fundo">
+                            <div class="barra-preenchimento barra-laranja" style="width: 8%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="pedido-rodape">
+                        <span class="verificado">
+                            <span class="selo-verificado-icone">
+                                <i data-feather="check"></i>
+                            </span>
+                            Validado por Associação Bairro
+                        </span>
+                        <button class="btn btn-laranja btn-ajuda-card"
+                            onclick="oferecerAjuda('Alimentos Não Perecíveis p/ Família')">
+                            Oferecer Ajuda
+                        </button>
+                    </div>
+                </article>
+
+                <article class="card-pedido" data-categoria="idosos saude">
+                    <div class="pedido-topo-mural">
+                        <div class="pedido-topo-esquerda">
+                            <div class="pedido-thumb">
+                                <img src="../imgs/Fraldas Geriátricas Tamanho G.jpg"
+                                    alt="Pacotes de fraldas geriátricas tamanho G" />
+                            </div>
+                            <span class="urgencia-tag urgencia-tag-laranja">APOIO A IDOSOS</span>
+                        </div>
+                        <span class="badge-prazo">Restam 3 dias</span>
+                    </div>
+
+                    <h3>Fraldas Geriátricas Tamanho G</h3>
+                    <p>
+                        Idoso de 78 anos que mora sozinho necessita de reposição mensal para cuidados diários de saúde.
+                    </p>
+
+                    <p class="local">
+                        <i data-feather="map-pin"></i>
+                        Itaim Paulista, São Paulo (aprox. 3.1 km)
+                    </p>
+
+                    <div class="progresso-bloco progresso-caixa">
+                        <div class="progresso-info">
+                            <span>Meta: 4 pacotes</span>
+                            <span class="progresso-percentual">1 doado (25%)</span>
+                        </div>
+                        <div class="barra-fundo">
+                            <div class="barra-preenchimento barra-roxa" style="width: 25%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="pedido-rodape">
+                        <span class="verificado">
+                            <span class="selo-verificado-icone">
+                                <i data-feather="heart"></i>
+                            </span>
+                            Verificado pela Comunidade
+                        </span>
+                        <button class="btn btn-laranja btn-ajuda-card"
+                            onclick="oferecerAjuda('Fraldas Geriátricas Tamanho G')">
+                            Oferecer Ajuda
+                        </button>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="rodape">
+        <p>Laços Solidários &copy; 2026 — Pequenos gestos, grandes transformações.</p>
+    </footer>
+
+    <!-- Navegação fixa inferior (mobile) -->
+    <nav class="nav-mobile" aria-label="Navegação principal mobile">
+        <a href="../index.html">
+            <i data-feather="home"></i>
+            <span>Início</span>
+        </a>
+        <a href="pedidos.html" class="ativo">
+            <i data-feather="alert-circle"></i>
+            <span>Pedidos</span>
+        </a>
+        <a href="doacoes.html">
+            <i data-feather="gift"></i>
+            <span>Doações</span>
+        </a>
+        <a href="voluntariado.html">
+            <i data-feather="heart"></i>
+            <span>Voluntariado</span>
+        </a>
+        <a href="ongs.html">
+            <i data-feather="book-open"></i>
+            <span>ONGs</span>
+        </a>
+        <a href="sobre.html">
+            <i data-feather="info"></i>
+            <span>Sobre</span>
+        </a>
+    </nav>
+
+    <script src="../js/script.js" defer></script>
+</body>
+
+</html>

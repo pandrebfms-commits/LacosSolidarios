@@ -1,11 +1,15 @@
+let filtroCategoriaAtivo = 'todos';
+
 document.addEventListener('DOMContentLoaded', () => {
   if (typeof feather !== 'undefined') {
     feather.replace();
   }
 
   criarEstruturaModal();
+  renderizarPedidosSalvos();
   configurarBusca();
   configurarCategorias();
+  configurarFiltrosChips();
 });
 
 // Cria o modal uma única vez no final do body
@@ -87,6 +91,24 @@ function mostrarMensagem(acao) {
     return;
   }
 
+  if (acao === 'Notificações') {
+    abrirModal(
+      'Notificações',
+      `
+        <p class="modal-descricao">Atualizações recentes na sua região (São Paulo, SP):</p>
+        <div class="modal-form">
+          <ul class="lista-itens">
+            <li><strong>Urgência alta:</strong> Fraldas e Leite em Pó Especial precisa de mais 3 latas.</li>
+            <li><strong>Novo pedido:</strong> Alimentos Não Perecíveis p/ Família na Saúde.</li>
+            <li><strong>Comunidade:</strong> 42 ONGs parceiras ativas recebendo doações.</li>
+          </ul>
+          <button type="button" class="btn btn-roxo btn-bloco" onclick="fecharModal()">Fechar</button>
+        </div>
+      `
+    );
+    return;
+  }
+
   if (acao === 'Pedir Ajuda') {
     abrirModal(
       'Solicitar Apoio',
@@ -115,6 +137,7 @@ function mostrarMensagem(acao) {
       evento.preventDefault();
       const dados = Object.fromEntries(new FormData(form));
       salvarNoLocalStorage('lacos_pedidos', { ...dados, data: new Date().toISOString() });
+      renderizarPedidosSalvos();
 
       document.getElementById('modalCorpo').innerHTML = `
         <div class="modal-sucesso">
@@ -224,7 +247,12 @@ function filtrarPedidos(termo) {
 
   cards.forEach((card) => {
     const conteudo = card.textContent.toLowerCase();
-    const corresponde = conteudo.includes(texto);
+    const categoriasCard = (card.dataset.categoria || '').toLowerCase();
+
+    const bateTexto = conteudo.includes(texto);
+    const bateChip = filtroCategoriaAtivo === 'todos' || categoriasCard.includes(filtroCategoriaAtivo);
+
+    const corresponde = bateTexto && bateChip;
     card.style.display = corresponde ? '' : 'none';
     if (corresponde) visiveis++;
   });
@@ -275,6 +303,86 @@ function configurarCategorias() {
       }
     });
   });
+}
+
+// Chips de filtro rápido da tela de pedidos
+function configurarFiltrosChips() {
+  const chips = document.querySelectorAll('.chip-filtro');
+  const campoBusca = document.getElementById('campoBusca');
+  if (!chips.length) return;
+
+  chips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      chips.forEach((c) => c.classList.remove('ativo'));
+      chip.classList.add('ativo');
+
+      filtroCategoriaAtivo = chip.dataset.filtro || 'todos';
+      filtrarPedidos(campoBusca ? campoBusca.value : '');
+    });
+  });
+}
+
+// Exibe no mural os pedidos criados pelo modal e salvos no LocalStorage
+function renderizarPedidosSalvos() {
+  const lista = document.getElementById('listaPedidos');
+  if (!lista) return;
+
+  lista.querySelectorAll('.card-pedido-salvo').forEach((card) => card.remove());
+
+  const caminhoBase = window.location.pathname.includes('/html/') ? '../' : '';
+  const salvos = JSON.parse(localStorage.getItem('lacos_pedidos') || '[]');
+
+  salvos.forEach((pedido) => {
+    const card = document.createElement('article');
+    card.className = 'card-pedido card-pedido-salvo';
+    card.dataset.categoria = 'urgentes';
+
+    card.innerHTML = `
+      <div class="pedido-cabecalho-img">
+        <div class="pedido-thumb">
+          <img src="${caminhoBase}imgs/logo_fundo_transparente.png" alt="Pedido comunitário" />
+        </div>
+        <div class="pedido-cabecalho-info">
+          <div class="pedido-topo">
+            <span class="urgencia-tag urgencia-tag-roxa">NOVO PEDIDO</span>
+            <span class="badge-neutro badge-icone">
+              <i data-feather="clock"></i>
+              Recente
+            </span>
+          </div>
+          <h3 class="pedido-titulo-dinamico"></h3>
+        </div>
+      </div>
+      <p class="pedido-desc-dinamica"></p>
+      <p class="local">
+        <i data-feather="map-pin"></i>
+        <span class="pedido-local-dinamico"></span>
+      </p>
+      <div class="pedido-rodape">
+        <span class="verificado">
+          <i data-feather="check-circle"></i>
+          Enviado pela comunidade
+        </span>
+        <button class="btn btn-laranja btn-ajudar-dinamico">
+          Oferecer Ajuda
+          <i data-feather="arrow-right"></i>
+        </button>
+      </div>
+    `;
+
+    card.querySelector('.pedido-titulo-dinamico').textContent = pedido.titulo;
+    card.querySelector('.pedido-desc-dinamica').textContent = pedido.descricao;
+    card.querySelector('.pedido-local-dinamico').textContent = pedido.local;
+    card.querySelector('.btn-ajudar-dinamico').addEventListener('click', () => {
+      oferecerAjuda(pedido.titulo);
+    });
+
+    lista.prepend(card);
+  });
+
+  if (typeof feather !== 'undefined') {
+    feather.replace();
+  }
 }
 
 // Persistência local para o MVP (sem back-end)

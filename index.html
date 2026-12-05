@@ -22,7 +22,7 @@
     <div class="container topo-conteudo">
       <a href="index.html" class="logo">
         <img src="imgs/logo_fundo_transparente.png" alt="Logo Laços Solidários" width="40" height="40" />
-        <span>Laços Solidários</span>
+        <span class="logo-nome">Laços <span class="logo-sub">Solidários</span></span>
       </a>
 
       <nav class="menu">
@@ -31,7 +31,16 @@
         <a href="html/doacoes.html">Doações</a>
         <a href="html/voluntariado.html">Voluntariado</a>
         <a href="html/ongs.html">ONGs</a>
+        <a href="html/sobre.html">Sobre</a>
       </nav>
+
+      <div class="topo-acoes">
+        <button type="button" class="btn-icone-topo" aria-label="Notificações"
+          onclick="mostrarMensagem('Notificações')">
+          <i data-feather="bell"></i>
+          <span class="ponto-notificacao"></span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -56,7 +65,7 @@
           Pedir Ajuda
         </button>
         <button class="btn btn-roxo-claro" onclick="mostrarMensagem('Quero Ajudar')">
-          <i data-feather="heart"></i>
+          <i data-feather="heart" class="icone-coracao-laranja"></i>
           Quero Ajudar
         </button>
       </div>
@@ -153,12 +162,21 @@
 
       <div class="grid-pedidos">
         <article class="card-pedido">
-          <div class="pedido-topo">
-            <span class="urgencia urgencia-alta">URGÊNCIA ALTA</span>
-            <span class="badge-prazo">Falta 1 dia</span>
+          <div class="pedido-cabecalho-img">
+            <div class="pedido-thumb">
+              <img src="imgs/Fraldas e Leite em Pó Especial.jpg"
+                alt="Fraldas descartáveis e lata de leite em pó especial" />
+            </div>
+
+            <div class="pedido-cabecalho-info">
+              <div class="pedido-topo">
+                <span class="urgencia-tag urgencia-tag-laranja">URGÊNCIA ALTA</span>
+                <span class="badge-prazo">Falta 1 dia</span>
+              </div>
+              <h3>Fraldas e Leite em Pó Especial</h3>
+            </div>
           </div>
 
-          <h3>Fraldas e Leite em Pó Especial</h3>
           <p>
             Mãe de gêmeos recém-nascidos sem renda fixa necessita de latas de
             leite fórmula e fraldas descartáveis P/M.
@@ -181,22 +199,32 @@
 
           <div class="pedido-rodape">
             <span class="verificado">
-              <i data-feather="check-circle"></i>
+              <span class="selo-verificado-icone">
+                <i data-feather="check"></i>
+              </span>
               Verificado por Assistente Social
             </span>
-            <button class="btn btn-laranja" onclick="oferecerAjuda('Fraldas e Leite em Pó')">
+            <button class="btn btn-laranja btn-ajuda-card" onclick="oferecerAjuda('Fraldas e Leite em Pó Especial')">
               Oferecer Ajuda
             </button>
           </div>
         </article>
 
         <article class="card-pedido">
-          <div class="pedido-topo">
-            <span class="urgencia urgencia-roxa">CESTA BÁSICA</span>
-            <span class="badge-neutro">Aguardando</span>
+          <div class="pedido-cabecalho-img">
+            <div class="pedido-thumb">
+              <img src="imgs/Alimentos Não Perecíveis p Família.jpg" alt="Cesta de alimentos não perecíveis" />
+            </div>
+
+            <div class="pedido-cabecalho-info">
+              <div class="pedido-topo">
+                <span class="urgencia urgencia-roxa">CESTA BÁSICA</span>
+                <span class="badge-neutro">Aguardando</span>
+              </div>
+              <h3>Alimentos Não Perecíveis p/ Família</h3>
+            </div>
           </div>
 
-          <h3>Alimentos Não Perecíveis p/ Família</h3>
           <p>
             Família de 5 pessoas desalojada por fortes chuvas na região baixa.
             Precisando de arroz, feijão, óleo e água.
@@ -219,28 +247,20 @@
 
           <div class="pedido-rodape">
             <span class="verificado">
-              <i data-feather="shield"></i>
+              <span class="selo-verificado-icone">
+                <i data-feather="check"></i>
+              </span>
               Validado por Associação Bairro
             </span>
-            <button class="btn btn-laranja" onclick="oferecerAjuda('Alimentos Não Perecíveis')">
+            <button class="btn btn-laranja btn-ajuda-card"
+              onclick="oferecerAjuda('Alimentos Não Perecíveis p/ Família')">
               Oferecer Ajuda
             </button>
           </div>
         </article>
       </div>
     </section>
-
-    <!-- História do dia -->
-    <section class="secao">
-      <div class="historia-dia">
-        <span class="historia-tag">HISTÓRIA DO DIA</span>
-        <h2>Dona Maria recebeu apoio e agora é voluntária</h2>
-        <p class="historia-texto">
-          "Uma cesta mudou meu mês. Hoje ajudo a separar roupas com muito amor no centro comunitário."
-        </p>
-      </div>
-    </section>
-
+    
     <!-- Indicadores de impacto -->
     <section class="secao">
       <div class="impacto-box">
@@ -252,25 +272,33 @@
 
         <div class="grid-impacto">
           <div class="card-impacto">
-            <i data-feather="user-check" class="icone-texto-roxo"></i>
+            <div class="icone-impacto icone-roxo">
+              <i data-feather="user-check"></i>
+            </div>
             <span class="impacto-numero">+1.420</span>
             <p>Famílias acolhidas</p>
           </div>
 
           <div class="card-impacto">
-            <i data-feather="heart" class="icone-texto-laranja"></i>
+            <div class="icone-impacto icone-laranja">
+              <i data-feather="heart"></i>
+            </div>
             <span class="impacto-numero">+350</span>
             <p>Voluntários ativos</p>
           </div>
 
           <div class="card-impacto">
-            <i data-feather="gift" class="icone-texto-roxo"></i>
+            <div class="icone-impacto icone-roxo">
+              <i data-feather="gift"></i>
+            </div>
             <span class="impacto-numero">+8.900 kg</span>
             <p>Alimentos entregues</p>
           </div>
 
           <div class="card-impacto">
-            <i data-feather="check-square" class="icone-texto-laranja"></i>
+            <div class="icone-impacto icone-laranja">
+              <i data-feather="check-square"></i>
+            </div>
             <span class="impacto-numero">42</span>
             <p>ONGs parceiras</p>
           </div>
@@ -315,7 +343,7 @@
       <span>Início</span>
     </a>
     <a href="html/pedidos.html">
-      <i data-feather="alert-triangle"></i>
+      <i data-feather="alert-circle"></i>
       <span>Pedidos</span>
     </a>
     <a href="html/doacoes.html">
@@ -329,6 +357,10 @@
     <a href="html/ongs.html">
       <i data-feather="book-open"></i>
       <span>ONGs</span>
+    </a>
+    <a href="html/sobre.html">
+      <i data-feather="info"></i>
+      <span>Sobre</span>
     </a>
   </nav>
 
