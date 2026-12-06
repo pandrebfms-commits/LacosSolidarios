@@ -21,7 +21,7 @@
   <header class="topo">
     <div class="container topo-conteudo">
       <a href="index.html" class="logo">
-        <img src="imgs/logo_fundo_transparente.png" alt="Logo Laços Solidários" width="40" height="40" />
+        <img src="imgs/logo_fundo_transparente.png" alt="Logo Laços Solidários" />
         <span class="logo-nome">Laços <span class="logo-sub">Solidários</span></span>
       </a>
 
@@ -100,7 +100,7 @@
       </div>
 
       <div class="grid-categorias">
-        <div class="card-categoria">
+        <div class="card-categoria" data-filtro="alimentos">
           <div class="icone-categoria icone-roxo">
             <i data-feather="shopping-bag"></i>
           </div>
@@ -108,7 +108,7 @@
           <p>Cestas básicas</p>
         </div>
 
-        <div class="card-categoria">
+        <div class="card-categoria" data-filtro="agasalhos">
           <div class="icone-categoria icone-roxo">
             <i data-feather="archive"></i>
           </div>
@@ -116,15 +116,15 @@
           <p>Roupas e frio</p>
         </div>
 
-        <div class="card-categoria">
+        <div class="card-categoria" data-filtro="saude">
           <div class="icone-categoria icone-laranja">
             <i data-feather="plus-circle"></i>
           </div>
           <h3>Saúde</h3>
-          <p>Remédios</p>
+          <p>Remédios e higiene</p>
         </div>
 
-        <div class="card-categoria">
+        <div class="card-categoria" data-filtro="apoio-lar">
           <div class="icone-categoria icone-roxo">
             <i data-feather="home"></i>
           </div>
@@ -132,21 +132,21 @@
           <p>Móveis e itens</p>
         </div>
 
-        <div class="card-categoria">
+        <a href="html/voluntariado.html" class="card-categoria">
           <div class="icone-categoria icone-roxo">
             <i data-feather="users"></i>
           </div>
           <h3>Voluntários</h3>
           <p>Tempo e ação</p>
-        </div>
+        </a>
 
-        <div class="card-categoria">
+        <a href="html/ongs.html" class="card-categoria">
           <div class="icone-categoria icone-laranja">
             <i data-feather="briefcase"></i>
           </div>
           <h3>ONGs Locais</h3>
           <p>Parceiros</p>
-        </div>
+        </a>
       </div>
     </section>
 
@@ -161,7 +161,7 @@
       </div>
 
       <div class="grid-pedidos">
-        <article class="card-pedido">
+        <article class="card-pedido" data-categoria="urgentes saude alimentos">
           <div class="pedido-cabecalho-img">
             <div class="pedido-thumb">
               <img src="imgs/Fraldas e Leite em Pó Especial.jpg"
@@ -210,7 +210,7 @@
           </div>
         </article>
 
-        <article class="card-pedido">
+        <article class="card-pedido" data-categoria="alimentos urgentes">
           <div class="pedido-cabecalho-img">
             <div class="pedido-thumb">
               <img src="imgs/Alimentos Não Perecíveis p Família.jpg" alt="Cesta de alimentos não perecíveis" />
@@ -260,7 +260,7 @@
         </article>
       </div>
     </section>
-    
+
     <!-- Indicadores de impacto -->
     <section class="secao">
       <div class="impacto-box">

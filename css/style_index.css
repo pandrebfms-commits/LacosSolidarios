@@ -415,6 +415,12 @@ nav {
   transition: border-color 0.2s, transform 0.2s;
 }
 
+a.card-categoria {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
 .card-categoria:hover {
   border-color: var(--cor-roxo-principal);
   transform: translateY(-2px);

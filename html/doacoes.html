@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Laços Solidários - Doações</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Montserrat:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet" />
+
+    <link rel="stylesheet" href="../css/style_index.css" />
+    <link rel="stylesheet" href="../css/style_doacoes.css" />
+    <script src="https://unpkg.com/feather-icons"></script>
+</head>
+
+<body>
+
+    <header class="topo">
+        <div class="container topo-conteudo">
+            <a href="../index.html" class="logo">
+                <img src="../imgs/logo_fundo_transparente.png" alt="Logo Laços Solidários" />
+                <span class="logo-nome">Laços <span class="logo-sub">Solidários</span></span>
+            </a>
+
+            <nav class="menu">
+                <a href="../index.html">Início</a>
+                <a href="pedidos.html">Pedidos</a>
+                <a href="doacoes.html" class="ativo">Doações</a>
+                <a href="voluntariado.html">Voluntariado</a>
+                <a href="ongs.html">ONGs</a>
+                <a href="sobre.html">Sobre</a>
+            </nav>
+
+            <div class="topo-acoes">
+                <button type="button" class="btn-icone-topo" aria-label="Notificações"
+                    onclick="mostrarMensagem('Notificações')">
+                    <i data-feather="bell"></i>
+                    <span class="ponto-notificacao"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- Banner da página -->
+        <section class="banner banner-doacoes">
+            <div class="banner-topo-linha">
+                <span class="etiqueta">ITENS DISPONÍVEIS</span>
+                <span class="banner-icone-decorativo" aria-hidden="true">
+                    <i data-feather="heart"></i>
+                </span>
+            </div>
+
+            <h1>Doações da Comunidade</h1>
+            <p>
+                Alimentos, roupas e itens essenciais prontos para retirada ou entrega no seu bairro.
+            </p>
+
+            <div class="botoes-banner">
+                <button class="btn btn-laranja btn-banner-cheio" onclick="mostrarMensagem('Cadastrar Doação')">
+                    <i data-feather="package"></i>
+                    Cadastrar Doação
+                </button>
+            </div>
+        </section>
+
+        <!-- Localização, busca e filtros -->
+        <section class="busca-secao">
+            <div class="busca-topo">
+                <span class="busca-local">
+                    <i data-feather="map-pin"></i>
+                    Buscando em: <strong>São Paulo, SP</strong>
+                </span>
+                <span class="busca-raio">Raio: 5 km</span>
+            </div>
+
+            <div class="busca-campo busca-pill">
+                <i data-feather="search"></i>
+                <input type="text" id="campoBusca" placeholder="Buscar itens disponíveis ou bairro..."
+                    aria-label="Buscar doações disponíveis" />
+                <button class="busca-btn-filtro" type="button" aria-label="Filtrar resultados"
+                    onclick="mostrarMensagem('Filtros')">
+                    <i data-feather="sliders"></i>
+                </button>
+            </div>
+
+            <div class="filtros-rapidos" role="group" aria-label="Filtrar doações por categoria">
+                <button type="button" class="chip-filtro ativo" data-filtro="todos">Todos</button>
+                <button type="button" class="chip-filtro" data-filtro="alimentos">Alimentos</button>
+                <button type="button" class="chip-filtro" data-filtro="agasalhos">Agasalhos</button>
+                <button type="button" class="chip-filtro" data-filtro="saude">Saúde</button>
+                <button type="button" class="chip-filtro" data-filtro="apoio-lar">Apoio Lar</button>
+            </div>
+        </section>
+
+        <!-- Lista de doações disponíveis -->
+        <section id="doacoes-disponiveis" class="secao secao-lista-doacoes">
+            <div class="secao-cabecalho">
+                <h2>Disponíveis Agora</h2>
+                <span class="contador-itens" id="contadorDoacoes">3 itens</span>
+            </div>
+
+            <div class="grid-doacoes" id="listaDoacoes">
+
+                <article class="card-doacao" data-categoria="agasalhos">
+                    <div class="doacao-topo">
+                        <div class="doacao-topo-esquerda">
+                            <div class="pedido-thumb">
+                                <img src="../imgs/Kit de Roupas de Inverno.jpg"
+                                    alt="Kit de roupas de inverno com casacos e cobertores" />
+                            </div>
+                            <span class="urgencia-tag urgencia-tag-roxa">AGASALHOS</span>
+                        </div>
+                        <span class="badge-disponivel">Disponível</span>
+                    </div>
+
+                    <h3>Kit de Roupas de Inverno (Adulto M/G)</h3>
+                    <p>
+                        Quatro casacos higienizados, dois cobertores e calças de moletom disponíveis para famílias.
+                    </p>
+
+                    <p class="local">
+                        <i data-feather="map-pin"></i>
+                        Tatuapé, São Paulo (aprox. 2.0 km)
+                    </p>
+
+                    <div class="pedido-rodape">
+                        <span class="entrega-info">
+                            <i data-feather="archive"></i>
+                            Retirada combinada
+                        </span>
+                        <button class="btn btn-laranja btn-ajuda-card"
+                            onclick="manifestarInteresse('Kit de Roupas de Inverno (Adulto M/G)')">
+                            Tenho Interesse
+                        </button>
+                    </div>
+                </article>
+
+                <article class="card-doacao" data-categoria="alimentos">
+                    <div class="doacao-topo">
+                        <div class="doacao-topo-esquerda">
+                            <div class="pedido-thumb">
+                                <img src="../imgs/2 Cestas Básicas Completas.jpg"
+                                    alt="Duas cestas básicas completas com alimentos" />
+                            </div>
+                            <span class="urgencia-tag urgencia-tag-laranja">ALIMENTOS</span>
+                        </div>
+                        <span class="badge-disponivel">Disponível</span>
+                    </div>
+
+                    <h3>2 Cestas Básicas Completas</h3>
+                    <p>
+                        Arroz, feijão, macarrão, óleo, café e leite em pó dentro da validade.
+                    </p>
+
+                    <p class="local">
+                        <i data-feather="map-pin"></i>
+                        São Miguel Paulista, São Paulo (aprox. 1.8 km)
+                    </p>
+
+                    <div class="pedido-rodape">
+                        <span class="entrega-info">
+                            <i data-feather="truck"></i>
+                            Entrega na região
+                        </span>
+                        <button class="btn btn-laranja btn-ajuda-card"
+                            onclick="manifestarInteresse('2 Cestas Básicas Completas')">
+                            Tenho Interesse
+                        </button>
+                    </div>
+                </article>
+
+                <article class="card-doacao" data-categoria="apoio-lar saude">
+                    <div class="doacao-topo">
+                        <div class="doacao-topo-esquerda">
+                            <div class="pedido-thumb">
+                                <img src="../imgs/Berço Portátil e Kit Bebê.jpg"
+                                    alt="Berço portátil desmontável com kit bebê" />
+                            </div>
+                            <span class="urgencia-tag urgencia-tag-roxa">APOIO LAR</span>
+                        </div>
+                        <span class="badge-disponivel">Disponível</span>
+                    </div>
+
+                    <h3>Berço Portátil e Kit Bebê</h3>
+                    <p>
+                        Berço desmontável em ótimo estado com colchão higienizado.
+                    </p>
+
+                    <p class="local">
+                        <i data-feather="map-pin"></i>
+                        Vila Mariana, São Paulo (aprox. 2.9 km)
+                    </p>
+
+                    <div class="pedido-rodape">
+                        <span class="entrega-info">
+                            <i data-feather="archive"></i>
+                            Retirada no bairro
+                        </span>
+                        <button class="btn btn-laranja btn-ajuda-card"
+                            onclick="manifestarInteresse('Berço Portátil e Kit Bebê')">
+                            Tenho Interesse
+                        </button>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Ponto solidário -->
+        <section class="secao">
+            <div class="card-ponto-solidario">
+                <div class="ponto-info">
+                    <div class="icone-categoria icone-roxo">
+                        <i data-feather="map"></i>
+                    </div>
+                    <div>
+                        <h3>Seja um Ponto Solidário</h3>
+                        <p>Receba agasalhos e doações em seu comércio.</p>
+                    </div>
+                </div>
+
+                <button class="btn btn-roxo" onclick="mostrarMensagem('Cadastrar Ponto Solidário')">
+                    Cadastrar
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="rodape">
+        <p>Laços Solidários &copy; 2026 — Pequenos gestos, grandes transformações.</p>
+    </footer>
+
+    <!-- Navegação fixa inferior (mobile) -->
+    <nav class="nav-mobile" aria-label="Navegação principal mobile">
+        <a href="../index.html">
+            <i data-feather="home"></i>
+            <span>Início</span>
+        </a>
+        <a href="pedidos.html">
+            <i data-feather="alert-circle"></i>
+            <span>Pedidos</span>
+        </a>
+        <a href="doacoes.html" class="ativo">
+            <i data-feather="gift"></i>
+            <span>Doações</span>
+        </a>
+        <a href="voluntariado.html">
+            <i data-feather="heart"></i>
+            <span>Voluntariado</span>
+        </a>
+        <a href="ongs.html">
+            <i data-feather="book-open"></i>
+            <span>ONGs</span>
+        </a>
+        <a href="sobre.html">
+            <i data-feather="info"></i>
+            <span>Sobre</span>
+        </a>
+    </nav>
+
+    <script src="../js/script.js" defer></script>
+</body>
+
+</html>
