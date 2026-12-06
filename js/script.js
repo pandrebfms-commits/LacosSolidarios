@@ -7,9 +7,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
   criarEstruturaModal();
   renderizarPedidosSalvos();
+  renderizarDoacoesSalvas();
   configurarBusca();
   configurarCategorias();
   configurarFiltrosChips();
+  atualizarContadorDoacoes();
 });
 
 // Cria o modal uma única vez no final do body
@@ -58,7 +60,7 @@ function abrirModal(titulo, corpoHTML) {
   modalTitulo.textContent = titulo;
   modalCorpo.innerHTML = corpoHTML;
   overlay.hidden = false;
-  document.body.style.overflow = 'hidden'; // trava o scroll da página atrás do modal
+  document.body.style.overflow = 'hidden';
 
   if (typeof feather !== 'undefined') {
     feather.replace();
@@ -72,7 +74,7 @@ function fecharModal() {
   document.body.style.overflow = '';
 }
 
-// Ações dos botões principais da página
+// Ações dos botões principais das páginas
 function mostrarMensagem(acao) {
   if (acao === 'Quero Ajudar') {
     const secaoPedidos = document.getElementById('pedidos');
@@ -100,7 +102,7 @@ function mostrarMensagem(acao) {
           <ul class="lista-itens">
             <li><strong>Urgência alta:</strong> Fraldas e Leite em Pó Especial precisa de mais 3 latas.</li>
             <li><strong>Novo pedido:</strong> Alimentos Não Perecíveis p/ Família na Saúde.</li>
-            <li><strong>Comunidade:</strong> 42 ONGs parceiras ativas recebendo doações.</li>
+            <li><strong>Doações:</strong> 3 novos kits disponíveis para retirada na sua região.</li>
           </ul>
           <button type="button" class="btn btn-roxo btn-bloco" onclick="fecharModal()">Fechar</button>
         </div>
@@ -143,6 +145,66 @@ function mostrarMensagem(acao) {
         <div class="modal-sucesso">
           <i data-feather="check-circle"></i>
           <p>Pedido registrado com sucesso. Nossa rede comunitária já pode visualizar sua solicitação.</p>
+          <button type="button" class="btn btn-roxo btn-bloco" onclick="fecharModal()">Fechar</button>
+        </div>
+      `;
+      if (typeof feather !== 'undefined') feather.replace();
+    });
+    return;
+  }
+
+  if (acao === 'Cadastrar Doação') {
+    abrirModal(
+      'Cadastrar Doação',
+      `
+        <p class="modal-descricao">Disponibilize alimentos, roupas ou itens essenciais em bom estado para quem precisa na sua região.</p>
+        <form id="formDoacao" class="modal-form">
+          <label>
+            O que você vai doar?
+            <input type="text" name="titulo" placeholder="Ex: Kit de agasalhos infantis" required />
+          </label>
+          <label>
+            Categoria
+            <select name="categoria" required>
+              <option value="alimentos">Alimentos</option>
+              <option value="agasalhos">Agasalhos</option>
+              <option value="saude">Saúde (Remédios e higiene)</option>
+              <option value="apoio-lar">Apoio Lar</option>
+            </select>
+          </label>
+          <label>
+            Bairro e Cidade
+            <input type="text" name="local" placeholder="Ex: Tatuapé, São Paulo" required />
+          </label>
+          <label>
+            Forma de entrega
+            <select name="entrega" required>
+              <option value="Retirada combinada">Retirada combinada</option>
+              <option value="Entrega na região">Entrega na região</option>
+              <option value="Retirada no bairro">Retirada no bairro</option>
+            </select>
+          </label>
+          <label>
+            Descrição do item
+            <textarea name="descricao" rows="2" placeholder="Informe quantidade, tamanho ou estado de conservação" required></textarea>
+          </label>
+          <button type="submit" class="btn btn-laranja btn-bloco">Publicar Doação</button>
+        </form>
+      `
+    );
+
+    const formDoacao = document.getElementById('formDoacao');
+    formDoacao.addEventListener('submit', (evento) => {
+      evento.preventDefault();
+      const dados = Object.fromEntries(new FormData(formDoacao));
+      salvarNoLocalStorage('lacos_doacoes', { ...dados, data: new Date().toISOString() });
+      renderizarDoacoesSalvas();
+      atualizarContadorDoacoes();
+
+      document.getElementById('modalCorpo').innerHTML = `
+        <div class="modal-sucesso">
+          <i data-feather="check-circle"></i>
+          <p>Doação publicada com sucesso. Obrigado por compartilhar com a comunidade.</p>
           <button type="button" class="btn btn-roxo btn-bloco" onclick="fecharModal()">Fechar</button>
         </div>
       `;
@@ -229,20 +291,62 @@ function oferecerAjuda(pedido) {
   });
 }
 
-// Busca em tempo real nos cards de pedido
+function manifestarInteresse(item) {
+  abrirModal(
+    'Demonstrar Interesse',
+    `
+      <p class="modal-descricao">Você está solicitando a doação: <strong id="nomeItemModal"></strong>. Informe seu contato para combinar a retirada ou entrega.</p>
+      <form id="formInteresse" class="modal-form">
+        <label>
+          Seu nome
+          <input type="text" name="nome" placeholder="Como prefere ser chamado(a)" required />
+        </label>
+        <label>
+          WhatsApp ou telefone para contato
+          <input type="tel" name="contato" placeholder="(11) 99999-9999" required />
+        </label>
+        <label>
+          Mensagem (opcional)
+          <textarea name="mensagem" rows="2" placeholder="Ex: Consigo retirar no período da tarde"></textarea>
+        </label>
+        <button type="submit" class="btn btn-laranja btn-bloco">Enviar Solicitação</button>
+      </form>
+    `
+  );
+
+  document.getElementById('nomeItemModal').textContent = item;
+
+  const formInteresse = document.getElementById('formInteresse');
+  formInteresse.addEventListener('submit', (evento) => {
+    evento.preventDefault();
+    const dados = Object.fromEntries(new FormData(formInteresse));
+    salvarNoLocalStorage('lacos_interesses', { item, ...dados, data: new Date().toISOString() });
+
+    document.getElementById('modalCorpo').innerHTML = `
+      <div class="modal-sucesso">
+        <i data-feather="check-circle"></i>
+        <p>Interesse registrado com sucesso. O doador receberá seus dados para combinar a entrega.</p>
+        <button type="button" class="btn btn-roxo btn-bloco" onclick="fecharModal()">Concluir</button>
+      </div>
+    `;
+    if (typeof feather !== 'undefined') feather.replace();
+  });
+}
+
+// Busca em tempo real nos cards de pedido ou doação
 function configurarBusca() {
   const campoBusca = document.getElementById('campoBusca');
   if (!campoBusca) return;
 
   campoBusca.addEventListener('input', () => {
-    filtrarPedidos(campoBusca.value);
+    filtrarItens(campoBusca.value);
   });
 }
 
-function filtrarPedidos(termo) {
+function filtrarItens(termo) {
   const texto = termo.trim().toLowerCase();
-  const cards = document.querySelectorAll('.card-pedido');
-  const grid = document.querySelector('.grid-pedidos');
+  const cards = document.querySelectorAll('.card-pedido, .card-doacao');
+  const grid = document.querySelector('.grid-pedidos, .grid-doacoes');
   let visiveis = 0;
 
   cards.forEach((card) => {
@@ -257,6 +361,8 @@ function filtrarPedidos(termo) {
     if (corresponde) visiveis++;
   });
 
+  atualizarContadorDoacoes(visiveis);
+
   if (!grid) return;
 
   let aviso = document.getElementById('semResultados');
@@ -265,7 +371,7 @@ function filtrarPedidos(termo) {
       aviso = document.createElement('p');
       aviso.id = 'semResultados';
       aviso.className = 'sem-resultados';
-      aviso.textContent = 'Nenhum pedido encontrado para esse filtro.';
+      aviso.textContent = 'Nenhum item encontrado para esse filtro.';
       grid.parentNode.appendChild(aviso);
     }
   } else if (aviso) {
@@ -273,10 +379,21 @@ function filtrarPedidos(termo) {
   }
 }
 
+function atualizarContadorDoacoes(qtdVisiveis) {
+  const contador = document.getElementById('contadorDoacoes');
+  if (!contador) return;
+
+  const total = typeof qtdVisiveis === 'number'
+    ? qtdVisiveis
+    : document.querySelectorAll('.card-doacao').length;
+
+  contador.textContent = total === 1 ? '1 item' : `${total} itens`;
+}
+
 function configurarCategorias() {
-  const categorias = document.querySelectorAll('.card-categoria');
+  const categorias = document.querySelectorAll('.card-categoria[data-filtro]');
   const campoBusca = document.getElementById('campoBusca');
-  if (!categorias.length || !campoBusca) return;
+  if (!categorias.length) return;
 
   categorias.forEach((card) => {
     card.style.cursor = 'pointer';
@@ -285,17 +402,15 @@ function configurarCategorias() {
       const jaAtiva = card.classList.contains('ativa');
       categorias.forEach((c) => c.classList.remove('ativa'));
 
-      // Clicar de novo na mesma categoria limpa o filtro
       if (jaAtiva) {
-        campoBusca.value = '';
-        filtrarPedidos('');
+        filtroCategoriaAtivo = 'todos';
+        filtrarItens(campoBusca ? campoBusca.value : '');
         return;
       }
 
       card.classList.add('ativa');
-      const tituloCategoria = card.querySelector('h3')?.textContent || '';
-      campoBusca.value = tituloCategoria;
-      filtrarPedidos(tituloCategoria);
+      filtroCategoriaAtivo = card.dataset.filtro || 'todos';
+      filtrarItens(campoBusca ? campoBusca.value : '');
 
       const secaoPedidos = document.getElementById('pedidos');
       if (secaoPedidos) {
@@ -305,7 +420,7 @@ function configurarCategorias() {
   });
 }
 
-// Chips de filtro rápido da tela de pedidos
+// Chips de filtro rápido das telas de Pedidos e Doações
 function configurarFiltrosChips() {
   const chips = document.querySelectorAll('.chip-filtro');
   const campoBusca = document.getElementById('campoBusca');
@@ -317,7 +432,7 @@ function configurarFiltrosChips() {
       chip.classList.add('ativo');
 
       filtroCategoriaAtivo = chip.dataset.filtro || 'todos';
-      filtrarPedidos(campoBusca ? campoBusca.value : '');
+      filtrarItens(campoBusca ? campoBusca.value : '');
     });
   });
 }
@@ -338,21 +453,16 @@ function renderizarPedidosSalvos() {
     card.dataset.categoria = 'urgentes';
 
     card.innerHTML = `
-      <div class="pedido-cabecalho-img">
-        <div class="pedido-thumb">
-          <img src="${caminhoBase}imgs/logo_fundo_transparente.png" alt="Pedido comunitário" />
-        </div>
-        <div class="pedido-cabecalho-info">
-          <div class="pedido-topo">
-            <span class="urgencia-tag urgencia-tag-roxa">NOVO PEDIDO</span>
-            <span class="badge-neutro badge-icone">
-              <i data-feather="clock"></i>
-              Recente
-            </span>
+      <div class="pedido-topo-mural">
+        <div class="pedido-topo-esquerda">
+          <div class="pedido-thumb">
+            <img src="${caminhoBase}imgs/logo_fundo_transparente.png" alt="Pedido comunitário" />
           </div>
-          <h3 class="pedido-titulo-dinamico"></h3>
+          <span class="urgencia-tag urgencia-tag-roxa">NOVO PEDIDO</span>
         </div>
+        <span class="badge-neutro">Recente</span>
       </div>
+      <h3 class="pedido-titulo-dinamico"></h3>
       <p class="pedido-desc-dinamica"></p>
       <p class="local">
         <i data-feather="map-pin"></i>
@@ -360,12 +470,13 @@ function renderizarPedidosSalvos() {
       </p>
       <div class="pedido-rodape">
         <span class="verificado">
-          <i data-feather="check-circle"></i>
+          <span class="selo-verificado-icone">
+            <i data-feather="check"></i>
+          </span>
           Enviado pela comunidade
         </span>
-        <button class="btn btn-laranja btn-ajudar-dinamico">
+        <button class="btn btn-laranja btn-ajuda-card btn-ajudar-dinamico">
           Oferecer Ajuda
-          <i data-feather="arrow-right"></i>
         </button>
       </div>
     `;
@@ -375,6 +486,74 @@ function renderizarPedidosSalvos() {
     card.querySelector('.pedido-local-dinamico').textContent = pedido.local;
     card.querySelector('.btn-ajudar-dinamico').addEventListener('click', () => {
       oferecerAjuda(pedido.titulo);
+    });
+
+    lista.prepend(card);
+  });
+
+  if (typeof feather !== 'undefined') {
+    feather.replace();
+  }
+}
+
+// Exibe na tela de Doações os itens cadastrados pelo modal e salvos no LocalStorage
+function renderizarDoacoesSalvas() {
+  const lista = document.getElementById('listaDoacoes');
+  if (!lista) return;
+
+  lista.querySelectorAll('.card-doacao-salva').forEach((card) => card.remove());
+
+  const caminhoBase = window.location.pathname.includes('/html/') ? '../' : '';
+  const salvos = JSON.parse(localStorage.getItem('lacos_doacoes') || '[]');
+
+  const rotulos = {
+    alimentos: { texto: 'ALIMENTOS', classe: 'urgencia-tag-laranja' },
+    agasalhos: { texto: 'AGASALHOS', classe: 'urgencia-tag-roxa' },
+    saude: { texto: 'SAÚDE', classe: 'urgencia-tag-laranja' },
+    'apoio-lar': { texto: 'APOIO LAR', classe: 'urgencia-tag-roxa' }
+  };
+
+  salvos.forEach((doacao) => {
+    const infoCat = rotulos[doacao.categoria] || { texto: 'DOAÇÃO', classe: 'urgencia-tag-roxa' };
+    const iconeEntrega = doacao.entrega === 'Entrega na região' ? 'truck' : 'archive';
+
+    const card = document.createElement('article');
+    card.className = 'card-doacao card-doacao-salva';
+    card.dataset.categoria = doacao.categoria || 'todos';
+
+    card.innerHTML = `
+      <div class="doacao-topo">
+        <div class="doacao-topo-esquerda">
+          <div class="pedido-thumb">
+            <img src="${caminhoBase}imgs/logo_fundo_transparente.png" alt="Doação comunitária" />
+          </div>
+          <span class="urgencia-tag ${infoCat.classe}">${infoCat.texto}</span>
+        </div>
+        <span class="badge-disponivel">Disponível</span>
+      </div>
+      <h3 class="doacao-titulo-dinamico"></h3>
+      <p class="doacao-desc-dinamica"></p>
+      <p class="local">
+        <i data-feather="map-pin"></i>
+        <span class="doacao-local-dinamico"></span>
+      </p>
+      <div class="pedido-rodape">
+        <span class="entrega-info">
+          <i data-feather="${iconeEntrega}"></i>
+          <span class="doacao-entrega-dinamica"></span>
+        </span>
+        <button class="btn btn-laranja btn-ajuda-card btn-interesse-dinamico">
+          Tenho Interesse
+        </button>
+      </div>
+    `;
+
+    card.querySelector('.doacao-titulo-dinamico').textContent = doacao.titulo;
+    card.querySelector('.doacao-desc-dinamica').textContent = doacao.descricao;
+    card.querySelector('.doacao-local-dinamico').textContent = doacao.local;
+    card.querySelector('.doacao-entrega-dinamica').textContent = doacao.entrega || 'Retirada combinada';
+    card.querySelector('.btn-interesse-dinamico').addEventListener('click', () => {
+      manifestarInteresse(doacao.titulo);
     });
 
     lista.prepend(card);
