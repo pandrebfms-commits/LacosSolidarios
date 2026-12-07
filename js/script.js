@@ -9,6 +9,8 @@ document.addEventListener('DOMContentLoaded', () => {
   renderizarPedidosSalvos();
   renderizarDoacoesSalvas();
   renderizarVagasSalvas();
+  renderizarOngsSalvas();
+  inicializarMapaOngs();
   configurarBusca();
   configurarCategorias();
   configurarFiltrosChips();
@@ -85,6 +87,22 @@ function mostrarMensagem(acao) {
     return;
   }
 
+  if (acao === 'Quero Participar da Rede') {
+    abrirModal(
+      'Participar da Rede',
+      `
+        <p class="modal-descricao">Escolha como você quer fazer parte do Laços Solidários na sua região:</p>
+        <div class="modal-form">
+          <a href="pedidos.html" class="btn btn-roxo btn-bloco">Ver Pedidos de Ajuda</a>
+          <a href="doacoes.html" class="btn btn-laranja btn-bloco">Cadastrar uma Doação</a>
+          <a href="voluntariado.html" class="btn btn-roxo btn-bloco">Ser Voluntário</a>
+          <a href="ongs.html" class="btn btn-laranja btn-bloco">Conhecer ONGs Parceiras</a>
+        </div>
+      `
+    );
+    return;
+  }
+
   if (acao === 'Filtros') {
     const campoBusca = document.getElementById('campoBusca');
     if (campoBusca) {
@@ -103,7 +121,7 @@ function mostrarMensagem(acao) {
           <ul class="lista-itens">
             <li><strong>Urgência alta:</strong> Fraldas e Leite em Pó Especial precisa de mais 3 latas.</li>
             <li><strong>Novo pedido:</strong> Alimentos Não Perecíveis p/ Família na Saúde.</li>
-            <li><strong>Doações:</strong> 3 novos kits disponíveis para retirada na sua região.</li>
+            <li><strong>ONGs Parceiras:</strong> 3 instituições verificadas ativas perto de você.</li>
           </ul>
           <button type="button" class="btn btn-roxo btn-bloco" onclick="fecharModal()">Fechar</button>
         </div>
@@ -340,6 +358,62 @@ function mostrarMensagem(acao) {
     return;
   }
 
+  if (acao === 'Cadastrar ONG' || acao === 'Solicitar Parceria') {
+    abrirModal(
+      acao,
+      `
+        <p class="modal-descricao">Cadastre sua instituição para integrar a rede verificada do Laços Solidários e conectar-se com doadores e voluntários locais.</p>
+        <form id="formOng" class="modal-form">
+          <label>
+            Nome da instituição
+            <input type="text" name="nome" placeholder="Ex: Instituto Mãos que Acolhem" required />
+          </label>
+          <label>
+            Causa principal
+            <select name="categoria" required>
+              <option value="alimentacao">Alimentação</option>
+              <option value="educacao">Educação</option>
+              <option value="saude">Saúde</option>
+              <option value="agasalhos">Agasalhos</option>
+            </select>
+          </label>
+          <label>
+            Bairro e Cidade
+            <input type="text" name="local" placeholder="Ex: Tatuapé, São Paulo" required />
+          </label>
+          <label>
+            WhatsApp ou telefone institucional
+            <input type="tel" name="contato" placeholder="(11) 99999-9999" required />
+          </label>
+          <label>
+            Descrição das atividades
+            <textarea name="descricao" rows="2" placeholder="Conte como a ONG atua na comunidade" required></textarea>
+          </label>
+          <button type="submit" class="btn btn-laranja btn-bloco">Enviar Cadastro</button>
+        </form>
+      `
+    );
+
+    const formOng = document.getElementById('formOng');
+    formOng.addEventListener('submit', (evento) => {
+      evento.preventDefault();
+      const dados = Object.fromEntries(new FormData(formOng));
+      salvarNoLocalStorage('lacos_ongs', { ...dados, data: new Date().toISOString() });
+      renderizarOngsSalvas();
+      atualizarContadores();
+
+      document.getElementById('modalCorpo').innerHTML = `
+        <div class="modal-sucesso">
+          <i data-feather="check-circle"></i>
+          <p>Solicitação registrada com sucesso. Nossa equipe analisará os dados para ativar o selo de verificação.</p>
+          <button type="button" class="btn btn-roxo btn-bloco" onclick="fecharModal()">Fechar</button>
+        </div>
+      `;
+      if (typeof feather !== 'undefined') feather.replace();
+    });
+    return;
+  }
+
   // Cadastro genérico (Ponto Solidário / parceiros)
   abrirModal(
     acao,
@@ -502,7 +576,112 @@ function candidatarVaga(vaga) {
   });
 }
 
-// Busca em tempo real nos cards de pedido, doação ou oportunidade
+function verPerfilOng(nomeOng) {
+  const perfis = {
+    'Instituto Mãos que Acolhem': {
+      causa: 'Alimentação e Segurança Alimentar',
+      local: 'Tatuapé, São Paulo • desde 2018',
+      resumo: 'Atende diariamente famílias em vulnerabilidade com preparo de refeições, distribuição de cestas básicas e acompanhamento comunitário.',
+      necessidades: 'Arroz, feijão, óleo, leite em pó e voluntários aos sábados.'
+    },
+    'Casa do Saber Comunitário': {
+      causa: 'Educação e Inclusão Digital',
+      local: 'Vila Mariana, São Paulo • desde 2016',
+      resumo: 'Oferece reforço escolar no contraturno, oficinas de leitura e acesso orientado a computadores para estudantes da rede pública.',
+      necessidades: 'Livros paradidáticos, material escolar e voluntários de reforço.'
+    },
+    'Rede Cuidar Bairro': {
+      causa: 'Saúde e Apoio a Idosos',
+      local: 'Itaim Paulista, São Paulo • desde 2020',
+      resumo: 'Realiza triagem e entrega de fraldas geriátricas, itens de higiene e agasalhos para idosos e famílias acompanhadas no bairro.',
+      necessidades: 'Fraldas geriátricas G/EG, cobertores e itens de higiene pessoal.'
+    }
+  };
+
+  const dados = perfis[nomeOng] || {
+    causa: 'Ação Comunitária Verificada',
+    local: 'São Paulo, SP',
+    resumo: 'Instituição parceira cadastrada na rede Laços Solidários.',
+    necessidades: 'Doações contínuas e apoio voluntário local.'
+  };
+
+  abrirModal(
+    nomeOng,
+    `
+      <p class="modal-descricao"><strong>${dados.causa}</strong> • ${dados.local}</p>
+      <div class="modal-form">
+        <p class="modal-descricao">${dados.resumo}</p>
+        <p class="modal-descricao"><strong>Prioridades atuais:</strong> ${dados.necessidades}</p>
+        <a href="doacoes.html" class="btn btn-laranja btn-bloco">Apoiar com Doação</a>
+        <button type="button" class="btn btn-roxo btn-bloco" onclick="fecharModal()">Fechar</button>
+      </div>
+    `
+  );
+}
+
+// Inicializa o mapa interativo (Leaflet + OpenStreetMap) na tela de ONGs
+function inicializarMapaOngs() {
+  const containerMapa = document.getElementById('mapaOngs');
+  if (!containerMapa || typeof L === 'undefined') return;
+
+  const mapa = L.map('mapaOngs', { zoomControl: false }).setView([-23.545, -46.535], 11);
+
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; OpenStreetMap'
+  }).addTo(mapa);
+
+  const iconeLaranja = L.divIcon({
+    className: '',
+    html: '<div class="pino-ong-custom pino-ong-laranja"></div>',
+    iconSize: [22, 22],
+    iconAnchor: [11, 22],
+    popupAnchor: [0, -22]
+  });
+
+  const iconeRoxo = L.divIcon({
+    className: '',
+    html: '<div class="pino-ong-custom pino-ong-roxo"></div>',
+    iconSize: [22, 22],
+    iconAnchor: [11, 22],
+    popupAnchor: [0, -22]
+  });
+
+  const ongsNoMapa = [
+    {
+      nome: 'Instituto Mãos que Acolhem',
+      detalhe: 'Tatuapé • aprox. 1,4 km • Alimentação',
+      coords: [-23.5405, -46.5762],
+      icone: iconeLaranja,
+      destaque: true
+    },
+    {
+      nome: 'Casa do Saber Comunitário',
+      detalhe: 'Vila Mariana • aprox. 2,1 km • Educação',
+      coords: [-23.5882, -46.6347],
+      icone: iconeRoxo,
+      destaque: false
+    },
+    {
+      nome: 'Rede Cuidar Bairro',
+      detalhe: 'Itaim Paulista • aprox. 3,2 km • Saúde',
+      coords: [-23.5015, -46.3986],
+      icone: iconeRoxo,
+      destaque: false
+    }
+  ];
+
+  ongsNoMapa.forEach((ong) => {
+    const marcador = L.marker(ong.coords, { icon: ong.icone })
+      .addTo(mapa)
+      .bindPopup(`<strong>${ong.nome}</strong><br><span>${ong.detalhe}</span>`);
+
+    if (ong.destaque) {
+      marcador.openPopup();
+    }
+  });
+}
+
+// Busca em tempo real nos cards
 function configurarBusca() {
   const campoBusca = document.getElementById('campoBusca');
   if (!campoBusca) return;
@@ -514,8 +693,8 @@ function configurarBusca() {
 
 function filtrarItens(termo) {
   const texto = termo.trim().toLowerCase();
-  const cards = document.querySelectorAll('.card-pedido, .card-doacao, .card-oportunidade');
-  const grid = document.querySelector('.grid-pedidos, .grid-doacoes, .voluntariado-lista');
+  const cards = document.querySelectorAll('.card-pedido, .card-doacao, .card-oportunidade, .card-ong');
+  const grid = document.querySelector('.grid-pedidos, .grid-doacoes, .voluntariado-lista, .grid-ongs');
   let visiveis = 0;
 
   cards.forEach((card) => {
@@ -564,6 +743,14 @@ function atualizarContadores(qtdVisiveis) {
       : document.querySelectorAll('.card-oportunidade').length;
     contadorOportunidades.textContent = totalOportunidades === 1 ? '1 vaga' : `${totalOportunidades} vagas`;
   }
+
+  const contadorOngs = document.getElementById('contadorOngs');
+  if (contadorOngs) {
+    const totalOngs = typeof qtdVisiveis === 'number'
+      ? qtdVisiveis
+      : document.querySelectorAll('.card-ong').length;
+    contadorOngs.textContent = totalOngs === 1 ? '1 ONG' : `${totalOngs} ONGs`;
+  }
 }
 
 function configurarCategorias() {
@@ -596,7 +783,7 @@ function configurarCategorias() {
   });
 }
 
-// Chips de filtro rápido das telas de Pedidos, Doações e Voluntariado
+// Chips de filtro rápido das telas de Pedidos, Doações, Voluntariado e ONGs
 function configurarFiltrosChips() {
   const chips = document.querySelectorAll('.chip-filtro');
   const campoBusca = document.getElementById('campoBusca');
@@ -784,6 +971,75 @@ function renderizarVagasSalvas() {
     card.querySelector('.vaga-horario-dinamico').textContent = vaga.horario;
     card.querySelector('.btn-candidatar-dinamico').addEventListener('click', () => {
       candidatarVaga(vaga.titulo);
+    });
+
+    lista.prepend(card);
+  });
+
+  if (typeof feather !== 'undefined') {
+    feather.replace();
+  }
+}
+
+// Exibe na tela de ONGs as instituições cadastradas pelo modal e salvas no LocalStorage
+function renderizarOngsSalvas() {
+  const lista = document.getElementById('listaOngs');
+  if (!lista) return;
+
+  lista.querySelectorAll('.card-ong-salva').forEach((card) => card.remove());
+
+  const caminhoBase = window.location.pathname.includes('/html/') ? '../' : '';
+  const salvos = JSON.parse(localStorage.getItem('lacos_ongs') || '[]');
+
+  const rotulos = {
+    alimentacao: 'ALIMENTAÇÃO',
+    educacao: 'EDUCAÇÃO',
+    saude: 'SAÚDE',
+    agasalhos: 'AGASALHOS'
+  };
+
+  salvos.forEach((ong) => {
+    const tagTexto = rotulos[ong.categoria] || 'PARCEIRA';
+    const card = document.createElement('article');
+    card.className = 'card-ong card-ong-salva';
+    card.dataset.categoria = ong.categoria || 'todos';
+
+    card.innerHTML = `
+      <div class="ong-topo">
+        <span class="urgencia-tag urgencia-tag-roxa">${tagTexto}</span>
+        <span class="badge-verificada">
+          <i data-feather="check-circle"></i>
+          Em análise
+        </span>
+      </div>
+      <div class="ong-identidade">
+        <div class="ong-logo-box">
+          <img src="${caminhoBase}imgs/logo_fundo_transparente.png" alt="Logo da instituição" />
+        </div>
+        <h3 class="ong-nome-dinamico"></h3>
+      </div>
+      <p class="ong-descricao ong-desc-dinamica"></p>
+      <div class="ong-info-caixa">
+        <p class="local">
+          <i data-feather="map-pin"></i>
+          <span class="ong-local-dinamico"></span>
+        </p>
+        <p class="local">
+          <i data-feather="heart"></i>
+          Recém-cadastrada • 2026
+        </p>
+      </div>
+      <button type="button" class="btn btn-laranja btn-ong-cheio btn-perfil-ong-dinamico">
+        Ver Perfil
+        <i data-feather="arrow-right"></i>
+      </button>
+    `;
+
+    card.querySelector('.ong-nome-dinamico').textContent = ong.nome;
+    card.querySelector('.ong-desc-dinamico').textContent = ong.descricao;
+    card.querySelector('.ong-local-dinamico').textContent = ong.local;
+    card.querySelector('.btn-perfil-ong-dinamico').addEventListener('click', () => {
+      verPerfilOng(ong.nome);
     });
 
     lista.prepend(card);

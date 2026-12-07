@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Laços Solidários - Sobre o Projeto</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Montserrat:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet" />
+
+    <link rel="stylesheet" href="../css/style_index.css" />
+    <link rel="stylesheet" href="../css/style_sobre.css" />
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="../js/acessibilidade.js" defer></script>
+</head>
+
+<body>
+
+    <header class="topo">
+        <div class="container topo-conteudo">
+            <a href="../index.html" class="logo">
+                <img src="../imgs/logo_fundo_transparente.png" alt="Logo Laços Solidários" />
+                <span class="logo-nome">Laços <span class="logo-sub">Solidários</span></span>
+            </a>
+
+            <nav class="menu">
+                <a href="../index.html">Início</a>
+                <a href="pedidos.html">Pedidos</a>
+                <a href="doacoes.html">Doações</a>
+                <a href="voluntariado.html">Voluntariado</a>
+                <a href="ongs.html">ONGs</a>
+                <a href="sobre.html" class="ativo">Sobre</a>
+            </nav>
+
+            <div class="topo-acoes">
+                <button type="button" class="btn-icone-topo" aria-label="Notificações"
+                    onclick="mostrarMensagem('Notificações')">
+                    <i data-feather="bell"></i>
+                    <span class="ponto-notificacao"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- Banner: Nossa História -->
+        <section id="inicio" class="banner banner-sobre">
+            <span class="etiqueta">
+                <span class="ponto-etiqueta" aria-hidden="true"></span>
+                NOSSA HISTÓRIA
+            </span>
+
+            <h1>Pequenos gestos, grandes transformações.</h1>
+            <p>
+                O Laços Solidários nasceu para aproximar vizinhos e transformar vontade de ajudar em apoio real, rápido e sem burocracia.
+            </p>
+        </section>
+
+        <!-- Uma rede feita para aproximar pessoas -->
+        <section class="secao">
+            <div class="card-rede-sobre">
+                <h2>Uma rede feita para aproximar pessoas</h2>
+                <p class="texto-apoio-sobre">
+                    Muitas pessoas querem ajudar, mas não sabem onde o apoio é mais urgente. Centralizamos pedidos, doações, voluntariado e ONGs em um único canal acessível no seu bairro.
+                </p>
+
+                <div class="grid-destaques-sobre">
+                    <div class="mini-card-sobre mini-card-roxo">
+                        <div class="icone-mini-sobre" aria-hidden="true">
+                            <i data-feather="heart"></i>
+                        </div>
+                        <h3>100% Gratuito</h3>
+                        <p>Acesso livre à ajuda</p>
+                    </div>
+
+                    <div class="mini-card-sobre mini-card-laranja">
+                        <div class="icone-mini-sobre" aria-hidden="true">
+                            <i data-feather="map-pin"></i>
+                        </div>
+                        <h3>Apoio Local</h3>
+                        <p>Foco na vizinhança</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- No que acreditamos -->
+        <section class="secao">
+            <h2 class="titulo-secao-ponto">
+                <span class="ponto-titulo ponto-roxo" aria-hidden="true"></span>
+                No que acreditamos
+            </h2>
+
+            <div class="lista-pilares-sobre">
+                <article class="card-pilar-sobre">
+                    <div class="icone-circulo-sobre icone-roxo" aria-hidden="true">
+                        <i data-feather="target"></i>
+                    </div>
+                    <div class="conteudo-pilar-sobre">
+                        <h3>Missão</h3>
+                        <p>
+                            Conectar sem burocracia quem precisa de ajuda urgente a doadores, voluntários e instituições da mesma comunidade.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="card-pilar-sobre">
+                    <div class="icone-circulo-sobre icone-laranja" aria-hidden="true">
+                        <i data-feather="compass"></i>
+                    </div>
+                    <div class="conteudo-pilar-sobre">
+                        <h3>Visão</h3>
+                        <p>
+                            Ser referência digital em solidariedade local, fortalecendo redes entre vizinhos alinhadas aos ODS da ONU.
+                        </p>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Nossos Valores -->
+            <div class="card-valores-sobre">
+                <h3>Nossos Valores</h3>
+
+                <ul class="lista-valores-sobre">
+                    <li>
+                        <span class="icone-valor-mini" aria-hidden="true">
+                            <i data-feather="users"></i>
+                        </span>
+                        <p>
+                            <strong>Empatia e Acolhimento</strong> — Pessoas em primeiro lugar, com foco em idosos, mães e famílias.
+                        </p>
+                    </li>
+                    <li>
+                        <span class="icone-valor-mini" aria-hidden="true">
+                            <i data-feather="smartphone"></i>
+                        </span>
+                        <p>
+                            <strong>Simplicidade e Acessibilidade</strong> — Alto contraste, leitura fácil e foco no celular.
+                        </p>
+                    </li>
+                    <li>
+                        <span class="icone-valor-mini" aria-hidden="true">
+                            <i data-feather="zap"></i>
+                        </span>
+                        <p>
+                            <strong>Agilidade</strong> — Resposta rápida para pedidos urgentes e busca por bairro.
+                        </p>
+                    </li>
+                    <li>
+                        <span class="icone-valor-mini" aria-hidden="true">
+                            <i data-feather="lock"></i>
+                        </span>
+                        <p>
+                            <strong>Privacidade e Respeito</strong> — Proteção sem expor endereços residenciais completos.
+                        </p>
+                    </li>
+                    <li>
+                        <span class="icone-valor-mini" aria-hidden="true">
+                            <i data-feather="share-2"></i>
+                        </span>
+                        <p>
+                            <strong>Colaboração Comunitária</strong> — Pequenos gestos locais geram grandes transformações.
+                        </p>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Alinhamento aos ODS -->
+        <section class="secao">
+            <h2 class="titulo-secao-ponto">
+                <span class="ponto-titulo ponto-laranja" aria-hidden="true"></span>
+                Alinhamento aos ODS
+            </h2>
+
+            <div class="lista-ods-sobre">
+                <article class="card-ods-sobre">
+                    <span class="selo-ods selo-ods-laranja">ODS 1</span>
+                    <div class="conteudo-ods-sobre">
+                        <h3>Erradicação da Pobreza</h3>
+                        <p>
+                            Centraliza pedidos e doações de alimentos, roupas, agasalhos e higiene.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="card-ods-sobre">
+                    <span class="selo-ods selo-ods-roxo">ODS 10</span>
+                    <div class="conteudo-ods-sobre">
+                        <h3>Redução das Desigualdades</h3>
+                        <p>
+                            Facilita o acesso à ajuda sem barreiras de idade ou familiaridade digital.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="card-ods-sobre">
+                    <span class="selo-ods selo-ods-roxo">ODS 11</span>
+                    <div class="conteudo-ods-sobre">
+                        <h3>Cidades e Comunidades Sustentáveis</h3>
+                        <p>
+                            Fortalece a rede entre moradores, voluntários, abrigos e ONGs locais.
+                        </p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Privacidade e LGPD -->
+        <section class="secao">
+            <div class="card-lgpd-sobre">
+                <div class="icone-circulo-sobre icone-roxo" aria-hidden="true">
+                    <i data-feather="shield"></i>
+                </div>
+                <div class="conteudo-lgpd-sobre">
+                    <h3>Privacidade e LGPD</h3>
+                    <p>
+                        Coletamos apenas o mínimo necessário: nome, bairro/cidade e contato. Nunca pedimos CPF nem endereço completo.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bloco Turma SP13 e CTA -->
+        <section class="secao">
+            <div class="card-cta-sobre">
+                <span class="selo-turma-sobre">TURMA SP13</span>
+                <p class="texto-turma-sobre">
+                    Projeto social desenvolvido no Programa Transforme-se — Instituto PROA &amp; Serasa Experian.
+                </p>
+
+                <button type="button" class="btn btn-laranja btn-cta-sobre"
+                    onclick="mostrarMensagem('Quero Participar da Rede')">
+                    <i data-feather="heart"></i>
+                    Quero Participar da Rede
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="rodape">
+        <p>Laços Solidários &copy; 2026 — Pequenos gestos, grandes transformações.</p>
+    </footer>
+
+    <!-- Navegação fixa inferior (mobile) -->
+    <nav class="nav-mobile" aria-label="Navegação principal mobile">
+        <a href="../index.html">
+            <i data-feather="home"></i>
+            <span>Início</span>
+        </a>
+        <a href="pedidos.html">
+            <i data-feather="alert-circle"></i>
+            <span>Pedidos</span>
+        </a>
+        <a href="doacoes.html">
+            <i data-feather="gift"></i>
+            <span>Doações</span>
+        </a>
+        <a href="voluntariado.html">
+            <i data-feather="heart"></i>
+            <span>Voluntariado</span>
+        </a>
+        <a href="ongs.html">
+            <i data-feather="book-open"></i>
+            <span>ONGs</span>
+        </a>
+        <a href="sobre.html" class="ativo">
+            <i data-feather="info"></i>
+            <span>Sobre</span>
+        </a>
+    </nav>
+
+    <script src="../js/script.js" defer></script>
+</body>
+
+</html>

@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Laços Solidários - ONGs Parceiras</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Montserrat:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet" />
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="../css/style_index.css" />
+    <link rel="stylesheet" href="../css/style_ongs.css" />
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+    <script src="../js/acessibilidade.js" defer></script>
+</head>
+
+<body>
+
+    <header class="topo">
+        <div class="container topo-conteudo">
+            <a href="../index.html" class="logo">
+                <img src="../imgs/logo_fundo_transparente.png" alt="Logo Laços Solidários" />
+                <span class="logo-nome">Laços <span class="logo-sub">Solidários</span></span>
+            </a>
+
+            <nav class="menu">
+                <a href="../index.html">Início</a>
+                <a href="pedidos.html">Pedidos</a>
+                <a href="doacoes.html">Doações</a>
+                <a href="voluntariado.html">Voluntariado</a>
+                <a href="ongs.html" class="ativo">ONGs</a>
+                <a href="sobre.html">Sobre</a>
+            </nav>
+
+            <div class="topo-acoes">
+                <button type="button" class="btn-icone-topo" aria-label="Notificações"
+                    onclick="mostrarMensagem('Notificações')">
+                    <i data-feather="bell"></i>
+                    <span class="ponto-notificacao"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- Banner da página -->
+        <section id="inicio" class="banner banner-ongs">
+            <span class="etiqueta">REDE DE APOIO</span>
+
+            <h1>ONGs Parceiras</h1>
+            <p>
+                Conheça instituições verificadas que transformam realidades perto de você.
+            </p>
+
+            <div class="botoes-banner">
+                <button class="btn btn-laranja" onclick="mostrarMensagem('Cadastrar ONG')">
+                    <i data-feather="home"></i>
+                    Cadastrar ONG
+                </button>
+            </div>
+        </section>
+
+        <!-- Localização, busca e filtros -->
+        <section class="busca-secao">
+            <div class="busca-topo">
+                <span class="busca-local">
+                    <i data-feather="map-pin"></i>
+                    Buscando em: <strong>São Paulo, SP</strong>
+                </span>
+                <span class="busca-raio">Raio: 5 km</span>
+            </div>
+
+            <div class="busca-campo busca-pill">
+                <i data-feather="search"></i>
+                <input type="text" id="campoBusca" placeholder="Buscar ONGs, causas ou bairros..."
+                    aria-label="Buscar ONGs parceiras" />
+                <button class="busca-btn-filtro" type="button" aria-label="Filtrar resultados"
+                    onclick="mostrarMensagem('Filtros')">
+                    <i data-feather="sliders"></i>
+                </button>
+            </div>
+
+            <div class="filtros-rapidos" role="group" aria-label="Filtrar ONGs por causa">
+                <button type="button" class="chip-filtro ativo" data-filtro="todos">Todos</button>
+                <button type="button" class="chip-filtro" data-filtro="alimentacao">Alimentação</button>
+                <button type="button" class="chip-filtro" data-filtro="educacao">Educação</button>
+                <button type="button" class="chip-filtro" data-filtro="saude">Saúde</button>
+                <button type="button" class="chip-filtro" data-filtro="agasalhos">Agasalhos</button>
+            </div>
+        </section>
+
+        <!-- Mapa de ONGs Próximas -->
+        <section class="secao secao-mapa-ongs">
+            <div class="card-mapa-ongs">
+                <div class="mapa-cabecalho">
+                    <h2>Mapa de ONGs Próximas</h2>
+                    <span class="badge-verificada">
+                        <i data-feather="check-circle"></i>
+                        Verificada
+                    </span>
+                </div>
+
+                <div class="mapa-wrap">
+                    <div id="mapaOngs" class="mapa-interativo" aria-label="Mapa interativo de ONGs parceiras próximas">
+                    </div>
+                    <a href="https://www.google.com/maps/search/ONGs+Tatuap%C3%A9+S%C3%A3o+Paulo" target="_blank"
+                        rel="noopener noreferrer" class="btn-abrir-maps">
+                        <i data-feather="external-link"></i>
+                        Abrir no Maps
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Lista de Instituições Próximas -->
+        <section id="instituicoes" class="secao secao-lista-ongs">
+            <div class="secao-cabecalho">
+                <h2>Instituições Próximas</h2>
+                <span class="contador-itens" id="contadorOngs">3 ONGs</span>
+            </div>
+
+            <div class="grid-ongs" id="listaOngs">
+
+                <article class="card-ong" data-categoria="alimentacao">
+                    <div class="ong-topo">
+                        <span class="urgencia-tag urgencia-tag-roxa">ALIMENTAÇÃO</span>
+                        <span class="badge-verificada">
+                            <i data-feather="check-circle"></i>
+                            Verificada
+                        </span>
+                    </div>
+
+                    <div class="ong-identidade">
+                        <div class="ong-logo-box">
+                            <img src="../imgs/Instituto Mãos que Acolhem.jpg"
+                                alt="Logo Instituto Mãos que Acolhem" />
+                        </div>
+                        <h3>Instituto Mãos que Acolhem</h3>
+                    </div>
+
+                    <p class="ong-descricao">
+                        Distribuição diária de refeições e cestas básicas para famílias em situação de vulnerabilidade.
+                    </p>
+
+                    <div class="ong-info-caixa">
+                        <p class="local">
+                            <i data-feather="map-pin"></i>
+                            Tatuapé, São Paulo (aprox. 1.4 km)
+                        </p>
+                        <p class="local">
+                            <i data-feather="heart"></i>
+                            12 ações ativas • Desde 2018
+                        </p>
+                    </div>
+
+                    <button type="button" class="btn btn-laranja btn-ong-cheio"
+                        onclick="verPerfilOng('Instituto Mãos que Acolhem')">
+                        Ver Perfil
+                        <i data-feather="arrow-right"></i>
+                    </button>
+                </article>
+
+                <article class="card-ong" data-categoria="educacao">
+                    <div class="ong-topo">
+                        <span class="urgencia-tag urgencia-tag-roxa">EDUCAÇÃO</span>
+                        <span class="badge-verificada">
+                            <i data-feather="check-circle"></i>
+                            Verificada
+                        </span>
+                    </div>
+
+                    <div class="ong-identidade">
+                        <div class="ong-logo-box">
+                            <img src="../imgs/Casa do Saber Comunitário.jpg" alt="Logo Casa do Saber Comunitário" />
+                        </div>
+                        <h3>Casa do Saber Comunitário</h3>
+                    </div>
+
+                    <p class="ong-descricao">
+                        Reforço escolar, oficinas de leitura e inclusão digital gratuita para crianças e jovens.
+                    </p>
+
+                    <div class="ong-info-caixa">
+                        <p class="local">
+                            <i data-feather="map-pin"></i>
+                            Vila Mariana, São Paulo (aprox. 2.1 km)
+                        </p>
+                        <p class="local">
+                            <i data-feather="heart"></i>
+                            8 ações ativas • Desde 2016
+                        </p>
+                    </div>
+
+                    <button type="button" class="btn btn-laranja btn-ong-cheio"
+                        onclick="verPerfilOng('Casa do Saber Comunitário')">
+                        Ver Perfil
+                        <i data-feather="arrow-right"></i>
+                    </button>
+                </article>
+
+                <article class="card-ong" data-categoria="saude agasalhos">
+                    <div class="ong-topo">
+                        <span class="urgencia-tag urgencia-tag-roxa">SAÚDE</span>
+                        <span class="badge-verificada">
+                            <i data-feather="check-circle"></i>
+                            Verificada
+                        </span>
+                    </div>
+
+                    <div class="ong-identidade">
+                        <div class="ong-logo-box">
+                            <img src="../imgs/Rede Cuidar Bairro.jpg" alt="Logo Rede Cuidar Bairro" />
+                        </div>
+                        <h3>Rede Cuidar Bairro</h3>
+                    </div>
+
+                    <p class="ong-descricao">
+                        Arrecadação de fraldas, itens de higiene, kits de inverno e apoio domiciliar a idosos.
+                    </p>
+
+                    <div class="ong-info-caixa">
+                        <p class="local">
+                            <i data-feather="map-pin"></i>
+                            Itaim Paulista, São Paulo (aprox. 3.2 km)
+                        </p>
+                        <p class="local">
+                            <i data-feather="heart"></i>
+                            15 ações ativas • Desde 2020
+                        </p>
+                    </div>
+
+                    <button type="button" class="btn btn-laranja btn-ong-cheio"
+                        onclick="verPerfilOng('Rede Cuidar Bairro')">
+                        Ver Perfil
+                        <i data-feather="arrow-right"></i>
+                    </button>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Chamada para representar uma instituição -->
+        <section class="secao">
+            <div class="card-parceria-ong">
+                <div class="icone-parceria-circulo" aria-hidden="true">
+                    <i data-feather="users"></i>
+                </div>
+
+                <h3>Representa uma instituição?</h3>
+                <p>
+                    Cadastre sua ONG e conecte-se com doadores e voluntários locais
+                </p>
+
+                <button type="button" class="btn btn-roxo btn-ong-cheio"
+                    onclick="mostrarMensagem('Solicitar Parceria')">
+                    <i data-feather="send"></i>
+                    Solicitar Parceria
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="rodape">
+        <p>Laços Solidários &copy; 2026 — Pequenos gestos, grandes transformações.</p>
+    </footer>
+
+    <!-- Navegação fixa inferior (mobile) -->
+    <nav class="nav-mobile" aria-label="Navegação principal mobile">
+        <a href="../index.html">
+            <i data-feather="home"></i>
+            <span>Início</span>
+        </a>
+        <a href="pedidos.html">
+            <i data-feather="alert-circle"></i>
+            <span>Pedidos</span>
+        </a>
+        <a href="doacoes.html">
+            <i data-feather="gift"></i>
+            <span>Doações</span>
+        </a>
+        <a href="voluntariado.html">
+            <i data-feather="heart"></i>
+            <span>Voluntariado</span>
+        </a>
+        <a href="ongs.html" class="ativo">
+            <i data-feather="book-open"></i>
+            <span>ONGs</span>
+        </a>
+        <a href="sobre.html">
+            <i data-feather="info"></i>
+            <span>Sobre</span>
+        </a>
+    </nav>
+
+    <script src="../js/script.js" defer></script>
+</body>
+
+</html>

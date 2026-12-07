@@ -1,0 +1,358 @@
+/* Estilos exclusivos da tela Sobre o Projeto */
+
+#inicio.banner.banner-sobre {
+  text-align: left;
+  align-items: flex-start;
+}
+
+#inicio.banner.banner-sobre p {
+  text-align: left;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.banner-sobre .etiqueta {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.ponto-etiqueta {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--cor-laranja-principal);
+}
+
+/* Card de aproximação */
+.card-rede-sobre {
+  background-color: var(--cor-branco);
+  border: 1px solid var(--cor-borda);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 4px 16px rgba(67, 24, 122, 0.05);
+}
+
+.card-rede-sobre h2 {
+  font-size: 17.5px;
+  line-height: 1.3;
+  margin-bottom: 10px;
+}
+
+.texto-apoio-sobre {
+  font-size: 13.5px;
+  color: var(--cor-texto-secundario);
+  line-height: 1.5;
+  margin-bottom: 16px;
+}
+
+.grid-destaques-sobre {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.mini-card-sobre {
+  border-radius: 16px;
+  padding: 16px 12px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.mini-card-roxo {
+  background-color: #f3eefc;
+}
+
+.mini-card-laranja {
+  background-color: #fff3e6;
+}
+
+.icone-mini-sobre {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: var(--cor-branco);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 2px;
+}
+
+.mini-card-roxo .icone-mini-sobre svg {
+  width: 17px;
+  height: 17px;
+  color: var(--cor-roxo-principal);
+}
+
+.mini-card-laranja .icone-mini-sobre svg {
+  width: 17px;
+  height: 17px;
+  color: var(--cor-laranja-principal);
+}
+
+.mini-card-sobre h3 {
+  font-size: 14px;
+  line-height: 1.25;
+}
+
+.mini-card-sobre p {
+  font-size: 12px;
+  color: var(--cor-texto-secundario);
+  line-height: 1.35;
+}
+
+/* Títulos com ponto indicador */
+.titulo-secao-ponto {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16.5px;
+  margin-bottom: 14px;
+}
+
+.ponto-titulo {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.ponto-roxo {
+  background-color: var(--cor-roxo-principal);
+}
+
+.ponto-laranja {
+  background-color: var(--cor-laranja-principal);
+}
+
+/* Missão e Visão */
+.lista-pilares-sobre {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.card-pilar-sobre {
+  background-color: var(--cor-branco);
+  border: 1px solid var(--cor-borda);
+  border-radius: 20px;
+  padding: 18px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  box-shadow: 0 4px 16px rgba(67, 24, 122, 0.05);
+}
+
+.icone-circulo-sobre {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.icone-circulo-sobre svg {
+  width: 20px;
+  height: 20px;
+}
+
+.icone-roxo {
+  background-color: var(--cor-lilas-suave);
+  color: var(--cor-roxo-principal);
+}
+
+.icone-laranja {
+  background-color: var(--cor-laranja-suave);
+  color: var(--cor-laranja-escuro);
+}
+
+.conteudo-pilar-sobre h3,
+.conteudo-ods-sobre h3,
+.conteudo-lgpd-sobre h3 {
+  font-size: 15.5px;
+  line-height: 1.3;
+  margin-bottom: 4px;
+}
+
+.conteudo-pilar-sobre p,
+.conteudo-ods-sobre p,
+.conteudo-lgpd-sobre p {
+  font-size: 13px;
+  color: var(--cor-texto-secundario);
+  line-height: 1.45;
+}
+
+/* Nossos Valores */
+.card-valores-sobre {
+  background-color: var(--cor-branco);
+  border: 1px solid var(--cor-borda);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 4px 16px rgba(67, 24, 122, 0.05);
+}
+
+.card-valores-sobre h3 {
+  font-size: 16px;
+  margin-bottom: 14px;
+}
+
+.lista-valores-sobre {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 0;
+  margin: 0;
+}
+
+.lista-valores-sobre li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.icone-valor-mini {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background-color: var(--cor-lilas-suave);
+  color: var(--cor-roxo-principal);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.icone-valor-mini svg {
+  width: 14px;
+  height: 14px;
+}
+
+.lista-valores-sobre p {
+  font-size: 13px;
+  color: var(--cor-texto-secundario);
+  line-height: 1.45;
+}
+
+.lista-valores-sobre strong {
+  color: var(--cor-texto-principal);
+  font-weight: 700;
+}
+
+/* Alinhamento aos ODS */
+.lista-ods-sobre {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.card-ods-sobre {
+  background-color: var(--cor-branco);
+  border: 1px solid var(--cor-borda);
+  border-radius: 20px;
+  padding: 18px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  box-shadow: 0 4px 16px rgba(67, 24, 122, 0.05);
+}
+
+.selo-ods {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--fonte-ui);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  padding: 6px 11px;
+  border-radius: 10px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.selo-ods-laranja {
+  background-color: var(--cor-laranja-suave);
+  color: var(--cor-laranja-escuro);
+}
+
+.selo-ods-roxo {
+  background-color: var(--cor-lilas-suave);
+  color: var(--cor-roxo-principal);
+}
+
+/* Privacidade e LGPD */
+.card-lgpd-sobre {
+  background-color: #f7f4fc;
+  border: 1px solid #e6def5;
+  border-radius: 20px;
+  padding: 18px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+/* Bloco Turma SP13 e CTA */
+.card-cta-sobre {
+  background-color: var(--cor-branco);
+  border: 1px solid var(--cor-borda);
+  border-radius: 20px;
+  padding: 22px 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 4px 16px rgba(67, 24, 122, 0.05);
+}
+
+.selo-turma-sobre {
+  display: inline-block;
+  font-family: var(--fonte-ui);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  background-color: var(--cor-lilas-suave);
+  color: var(--cor-roxo-principal);
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+
+.texto-turma-sobre {
+  font-size: 13.5px;
+  color: var(--cor-texto-secundario);
+  line-height: 1.5;
+  max-width: 340px;
+}
+
+.btn-cta-sobre {
+  width: 100%;
+  justify-content: center;
+  margin-top: 4px;
+}
+
+@media (min-width: 768px) {
+  .lista-pilares-sobre {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .lista-ods-sobre {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .btn-cta-sobre {
+    width: auto;
+    padding-left: 28px;
+    padding-right: 28px;
+  }
+}
