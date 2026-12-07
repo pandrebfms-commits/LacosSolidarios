@@ -569,4 +569,4 @@ function salvarNoLocalStorage(chave, item) {
   const listaAtual = JSON.parse(localStorage.getItem(chave) || '[]');
   listaAtual.push(item);
   localStorage.setItem(chave, JSON.stringify(listaAtual));
-}
+} 
