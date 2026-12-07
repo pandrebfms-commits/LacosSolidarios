@@ -39,7 +39,7 @@
 
         // Cores alinhadas ao roxo principal da plataforma com ícone branco de alto contraste
         colors: {
-            primary: "#6B3FA0",
+            primary: "#002da8",
             secondary: "#ffffff",
             optionBg: "#ffffff",
             optionText: "#101a33",
@@ -47,7 +47,7 @@
         },
 
         // Alvo de toque confortável (>= 44px)
-        button: { size: "44px", borderRadius: "100px", iconSize: "20px", shadow: "0 4px 12px rgba(67, 24, 122, 0.28)" }
+        button: { size: "40px", borderRadius: "100px", iconSize: "20px", shadow: "0 4px 12px rgba(67, 24, 122, 0.28)" }
     };
 
     var s = document.createElement("script");
