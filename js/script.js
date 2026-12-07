@@ -8,10 +8,11 @@ document.addEventListener('DOMContentLoaded', () => {
   criarEstruturaModal();
   renderizarPedidosSalvos();
   renderizarDoacoesSalvas();
+  renderizarVagasSalvas();
   configurarBusca();
   configurarCategorias();
   configurarFiltrosChips();
-  atualizarContadorDoacoes();
+  atualizarContadores();
 });
 
 // Cria o modal uma única vez no final do body
@@ -199,7 +200,7 @@ function mostrarMensagem(acao) {
       const dados = Object.fromEntries(new FormData(formDoacao));
       salvarNoLocalStorage('lacos_doacoes', { ...dados, data: new Date().toISOString() });
       renderizarDoacoesSalvas();
-      atualizarContadorDoacoes();
+      atualizarContadores();
 
       document.getElementById('modalCorpo').innerHTML = `
         <div class="modal-sucesso">
@@ -210,6 +211,132 @@ function mostrarMensagem(acao) {
       `;
       if (typeof feather !== 'undefined') feather.replace();
     });
+    return;
+  }
+
+  if (acao === 'Quero ser Voluntário') {
+    abrirModal(
+      'Cadastro de Voluntário',
+      `
+        <p class="modal-descricao">Cadastre seu perfil para receber convites de ações sociais na sua região.</p>
+        <form id="formVoluntario" class="modal-form">
+          <label>
+            Nome completo
+            <input type="text" name="nome" placeholder="Seu nome" required />
+          </label>
+          <label>
+            WhatsApp ou telefone
+            <input type="tel" name="contato" placeholder="(11) 99999-9999" required />
+          </label>
+          <label>
+            Área de interesse
+            <select name="area" required>
+              <option value="Logística e entregas">Logística e entregas</option>
+              <option value="Educação e reforço">Educação e reforço</option>
+              <option value="Triagem e organização">Triagem e organização</option>
+              <option value="Apoio remoto">Apoio remoto</option>
+            </select>
+          </label>
+          <label>
+            Disponibilidade
+            <select name="disponibilidade" required>
+              <option value="Fins de semana">Fins de semana</option>
+              <option value="Dias úteis">Dias úteis</option>
+              <option value="Horário flexível / remoto">Horário flexível / remoto</option>
+            </select>
+          </label>
+          <button type="submit" class="btn btn-laranja btn-bloco">Concluir Cadastro</button>
+        </form>
+      `
+    );
+
+    const formVoluntario = document.getElementById('formVoluntario');
+    formVoluntario.addEventListener('submit', (evento) => {
+      evento.preventDefault();
+      const dados = Object.fromEntries(new FormData(formVoluntario));
+      salvarNoLocalStorage('lacos_voluntarios', { ...dados, data: new Date().toISOString() });
+
+      document.getElementById('modalCorpo').innerHTML = `
+        <div class="modal-sucesso">
+          <i data-feather="check-circle"></i>
+          <p>Cadastro concluído! Assim que surgirem ações compatíveis no seu bairro, entraremos em contato.</p>
+          <button type="button" class="btn btn-roxo btn-bloco" onclick="fecharModal()">Fechar</button>
+        </div>
+      `;
+      if (typeof feather !== 'undefined') feather.replace();
+    });
+    return;
+  }
+
+  if (acao === 'Divulgar Vaga' || acao === 'Divulgar Vagas') {
+    abrirModal(
+      'Divulgar Vaga de Voluntariado',
+      `
+        <p class="modal-descricao">Publique uma oportunidade de apoio para mobilizar voluntários próximos à sua instituição.</p>
+        <form id="formVaga" class="modal-form">
+          <label>
+            Título da vaga
+            <input type="text" name="titulo" placeholder="Ex: Apoio na cozinha solidária" required />
+          </label>
+          <label>
+            Área
+            <select name="area" required>
+              <option value="LOGÍSTICA">Logística</option>
+              <option value="EDUCAÇÃO">Educação</option>
+              <option value="SAÚDE">Saúde</option>
+              <option value="APOIO SOCIAL">Apoio Social</option>
+            </select>
+          </label>
+          <label>
+            Modalidade
+            <select name="modalidade" required>
+              <option value="presencial">Presencial</option>
+              <option value="remoto">Remoto</option>
+            </select>
+          </label>
+          <label>
+            Bairro e Cidade
+            <input type="text" name="local" placeholder="Ex: Tatuapé, São Paulo" required />
+          </label>
+          <label>
+            Dia e horário
+            <input type="text" name="horario" placeholder="Ex: Sábado, 09h às 13h" required />
+          </label>
+          <label>
+            Quantidade de vagas
+            <input type="number" name="quantidade" min="1" max="50" value="2" required />
+          </label>
+          <label>
+            Descrição das atividades
+            <textarea name="descricao" rows="2" placeholder="Explique brevemente como o voluntário vai ajudar" required></textarea>
+          </label>
+          <button type="submit" class="btn btn-roxo btn-bloco">Publicar Vaga</button>
+        </form>
+      `
+    );
+
+    const formVaga = document.getElementById('formVaga');
+    formVaga.addEventListener('submit', (evento) => {
+      evento.preventDefault();
+      const dados = Object.fromEntries(new FormData(formVaga));
+      salvarNoLocalStorage('lacos_vagas', { ...dados, data: new Date().toISOString() });
+      renderizarVagasSalvas();
+      atualizarContadores();
+
+      document.getElementById('modalCorpo').innerHTML = `
+        <div class="modal-sucesso">
+          <i data-feather="check-circle"></i>
+          <p>Vaga publicada com sucesso no mural de voluntariado.</p>
+          <button type="button" class="btn btn-roxo btn-bloco" onclick="fecharModal()">Fechar</button>
+        </div>
+      `;
+      if (typeof feather !== 'undefined') feather.replace();
+    });
+    return;
+  }
+
+  if (acao === 'Candidatar-se') {
+    candidatarVaga('Oportunidade de Voluntariado');
     return;
   }
 
@@ -333,7 +460,49 @@ function manifestarInteresse(item) {
   });
 }
 
-// Busca em tempo real nos cards de pedido ou doação
+function candidatarVaga(vaga) {
+  abrirModal(
+    'Candidatar-se à Vaga',
+    `
+      <p class="modal-descricao">Você está se inscrevendo na oportunidade: <strong id="nomeVagaModal"></strong>.</p>
+      <form id="formCandidatura" class="modal-form">
+        <label>
+          Seu nome
+          <input type="text" name="nome" placeholder="Como prefere ser chamado(a)" required />
+        </label>
+        <label>
+          WhatsApp ou telefone para contato
+          <input type="tel" name="contato" placeholder="(11) 99999-9999" required />
+        </label>
+        <label>
+          Observação ou disponibilidade (opcional)
+          <textarea name="mensagem" rows="2" placeholder="Ex: Tenho experiência com organização de eventos"></textarea>
+        </label>
+        <button type="submit" class="btn btn-laranja btn-bloco">Confirmar Candidatura</button>
+      </form>
+    `
+  );
+
+  document.getElementById('nomeVagaModal').textContent = vaga;
+
+  const formCandidatura = document.getElementById('formCandidatura');
+  formCandidatura.addEventListener('submit', (evento) => {
+    evento.preventDefault();
+    const dados = Object.fromEntries(new FormData(formCandidatura));
+    salvarNoLocalStorage('lacos_candidaturas', { vaga, ...dados, data: new Date().toISOString() });
+
+    document.getElementById('modalCorpo').innerHTML = `
+      <div class="modal-sucesso">
+        <i data-feather="check-circle"></i>
+        <p>Candidatura enviada com sucesso! A organização responsável entrará em contato em breve.</p>
+        <button type="button" class="btn btn-roxo btn-bloco" onclick="fecharModal()">Concluir</button>
+      </div>
+    `;
+    if (typeof feather !== 'undefined') feather.replace();
+  });
+}
+
+// Busca em tempo real nos cards de pedido, doação ou oportunidade
 function configurarBusca() {
   const campoBusca = document.getElementById('campoBusca');
   if (!campoBusca) return;
@@ -345,23 +514,23 @@ function configurarBusca() {
 
 function filtrarItens(termo) {
   const texto = termo.trim().toLowerCase();
-  const cards = document.querySelectorAll('.card-pedido, .card-doacao');
-  const grid = document.querySelector('.grid-pedidos, .grid-doacoes');
+  const cards = document.querySelectorAll('.card-pedido, .card-doacao, .card-oportunidade');
+  const grid = document.querySelector('.grid-pedidos, .grid-doacoes, .voluntariado-lista');
   let visiveis = 0;
 
   cards.forEach((card) => {
     const conteudo = card.textContent.toLowerCase();
-    const categoriasCard = (card.dataset.categoria || '').toLowerCase();
+    const categoriasCard = (card.dataset.categoria || '').toLowerCase().split(/\s+/);
 
-    const bateTexto = conteudo.includes(texto);
-    const bateChip = filtroCategoriaAtivo === 'todos' || categoriasCard.includes(filtroCategoriaAtivo);
+    const bateTexto = !texto || conteudo.includes(texto);
+    const bateChip = filtroCategoriaAtivo === 'todos' || categoriasCard.includes(filtroCategoriaAtivo.toLowerCase());
 
     const corresponde = bateTexto && bateChip;
     card.style.display = corresponde ? '' : 'none';
     if (corresponde) visiveis++;
   });
 
-  atualizarContadorDoacoes(visiveis);
+  atualizarContadores(visiveis);
 
   if (!grid) return;
 
@@ -379,15 +548,22 @@ function filtrarItens(termo) {
   }
 }
 
-function atualizarContadorDoacoes(qtdVisiveis) {
-  const contador = document.getElementById('contadorDoacoes');
-  if (!contador) return;
+function atualizarContadores(qtdVisiveis) {
+  const contadorDoacoes = document.getElementById('contadorDoacoes');
+  if (contadorDoacoes) {
+    const totalDoacoes = typeof qtdVisiveis === 'number'
+      ? qtdVisiveis
+      : document.querySelectorAll('.card-doacao').length;
+    contadorDoacoes.textContent = totalDoacoes === 1 ? '1 item' : `${totalDoacoes} itens`;
+  }
 
-  const total = typeof qtdVisiveis === 'number'
-    ? qtdVisiveis
-    : document.querySelectorAll('.card-doacao').length;
-
-  contador.textContent = total === 1 ? '1 item' : `${total} itens`;
+  const contadorOportunidades = document.querySelector('.contador-oportunidades');
+  if (contadorOportunidades) {
+    const totalOportunidades = typeof qtdVisiveis === 'number'
+      ? qtdVisiveis
+      : document.querySelectorAll('.card-oportunidade').length;
+    contadorOportunidades.textContent = totalOportunidades === 1 ? '1 vaga' : `${totalOportunidades} vagas`;
+  }
 }
 
 function configurarCategorias() {
@@ -420,7 +596,7 @@ function configurarCategorias() {
   });
 }
 
-// Chips de filtro rápido das telas de Pedidos e Doações
+// Chips de filtro rápido das telas de Pedidos, Doações e Voluntariado
 function configurarFiltrosChips() {
   const chips = document.querySelectorAll('.chip-filtro');
   const campoBusca = document.getElementById('campoBusca');
@@ -564,9 +740,63 @@ function renderizarDoacoesSalvas() {
   }
 }
 
+// Exibe na tela de Voluntariado as vagas divulgadas pelo modal e salvas no LocalStorage
+function renderizarVagasSalvas() {
+  const lista = document.querySelector('.voluntariado-lista');
+  if (!lista) return;
+
+  lista.querySelectorAll('.card-oportunidade-salva').forEach((card) => card.remove());
+
+  const salvos = JSON.parse(localStorage.getItem('lacos_vagas') || '[]');
+
+  salvos.forEach((vaga) => {
+    const modalidadeTexto = vaga.modalidade === 'remoto' ? 'REMOTO' : 'PRESENCIAL';
+    const qtd = Number(vaga.quantidade) || 1;
+    const qtdTexto = qtd === 1 ? '1 vaga' : `${qtd} vagas`;
+
+    const card = document.createElement('article');
+    card.className = 'card-oportunidade card-oportunidade-salva';
+    card.dataset.categoria = vaga.modalidade || 'presencial';
+
+    card.innerHTML = `
+      <div class="oportunidade-tags">
+        <div class="tags-principais">
+          <span class="tag-categoria vaga-area-dinamica"></span>
+          <span class="tag-categoria vaga-mod-dinamica"></span>
+        </div>
+        <span class="tag-vagas vaga-qtd-dinamica"></span>
+      </div>
+      <h3 class="vaga-titulo-dinamico"></h3>
+      <p class="oportunidade-descricao vaga-desc-dinamica"></p>
+      <p class="oportunidade-info"><i data-feather="map-pin"></i><span class="vaga-local-dinamico"></span></p>
+      <p class="oportunidade-info"><i data-feather="clock"></i><span class="vaga-horario-dinamico"></span></p>
+      <button type="button" class="btn btn-laranja btn-candidatar btn-candidatar-dinamico">
+        Candidatar-se
+      </button>
+    `;
+
+    card.querySelector('.vaga-area-dinamica').textContent = vaga.area || 'VOLUNTARIADO';
+    card.querySelector('.vaga-mod-dinamica').textContent = modalidadeTexto;
+    card.querySelector('.vaga-qtd-dinamica').textContent = qtdTexto;
+    card.querySelector('.vaga-titulo-dinamico').textContent = vaga.titulo;
+    card.querySelector('.vaga-desc-dinamica').textContent = vaga.descricao;
+    card.querySelector('.vaga-local-dinamico').textContent = vaga.local;
+    card.querySelector('.vaga-horario-dinamico').textContent = vaga.horario;
+    card.querySelector('.btn-candidatar-dinamico').addEventListener('click', () => {
+      candidatarVaga(vaga.titulo);
+    });
+
+    lista.prepend(card);
+  });
+
+  if (typeof feather !== 'undefined') {
+    feather.replace();
+  }
+}
+
 // Persistência local para o MVP (sem back-end)
 function salvarNoLocalStorage(chave, item) {
   const listaAtual = JSON.parse(localStorage.getItem(chave) || '[]');
   listaAtual.push(item);
   localStorage.setItem(chave, JSON.stringify(listaAtual));
-} 
+}

@@ -1,0 +1,199 @@
+/* Estilos da tela de Voluntariado — Laços Solidários */
+
+#inicio.banner {
+    text-align: left;
+    align-items: flex-start;
+}
+
+#inicio.banner p {
+    text-align: left;
+    margin-left: 0;
+    margin-right: 0;
+}
+
+#inicio.banner .botoes-banner {
+    width: 100%;
+    justify-content: flex-start;
+}
+
+#inicio.banner .botoes-banner .btn {
+    width: 100%;
+    justify-content: center;
+}
+
+/* Chips de filtro */
+.busca-secao .filtros-rapidos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 14px 0 4px;
+}
+
+.busca-secao .filtros-rapidos .chip-filtro {
+    appearance: none;
+    -webkit-appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 1px solid var(--cor-borda);
+    background-color: var(--cor-branco);
+    color: var(--cor-texto-principal);
+    font-family: var(--fonte-ui);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.busca-secao .filtros-rapidos .chip-filtro:hover {
+    border-color: var(--cor-roxo-principal);
+}
+
+.busca-secao .filtros-rapidos .chip-filtro.ativo {
+    background-color: var(--cor-roxo-principal);
+    border-color: var(--cor-roxo-principal);
+    color: var(--cor-branco);
+}
+
+/* Cabeçalho da seção */
+.secao-cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+}
+
+.contador-oportunidades {
+    font-family: var(--fonte-ui);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--cor-texto-secundario);
+}
+
+/* Lista e cards de oportunidades */
+.voluntariado-lista {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+}
+
+.card-oportunidade {
+    background-color: var(--cor-branco);
+    border: 1px solid var(--cor-borda);
+    border-radius: 20px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    gap: 10px;
+    box-shadow: 0 4px 16px rgba(67, 24, 122, 0.05);
+}
+
+.oportunidade-tags {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.tags-principais {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+/* Todas as tags de categoria/modalidade no mesmo padrão lilás do Figma */
+.card-oportunidade .tag-categoria,
+.card-oportunidade .tag-logistica,
+.card-oportunidade .tag-presencial,
+.card-oportunidade .tag-fds,
+.card-oportunidade .tag-educacao {
+    display: inline-block;
+    font-family: var(--fonte-ui);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background-color: var(--cor-lilas-suave);
+    color: var(--cor-roxo-principal);
+}
+
+.card-oportunidade .tag-vagas {
+    display: inline-block;
+    font-family: var(--fonte-ui);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background-color: var(--cor-lilas-suave);
+    color: var(--cor-roxo-principal);
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.card-oportunidade h3 {
+    font-size: 17px;
+    line-height: 1.3;
+    text-align: left;
+    margin-top: 2px;
+}
+
+.oportunidade-descricao {
+    font-size: 13.5px;
+    color: var(--cor-texto-secundario);
+    text-align: left;
+    line-height: 1.45;
+}
+
+.oportunidade-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--fonte-ui);
+    font-size: 12.5px;
+    color: var(--cor-texto-secundario);
+    text-align: left;
+}
+
+.oportunidade-info svg {
+    width: 15px;
+    height: 15px;
+    color: var(--cor-roxo-principal);
+    flex-shrink: 0;
+}
+
+.btn-candidatar {
+    width: 100%;
+    justify-content: center;
+    margin-top: 6px;
+}
+
+.card-ponto-solidario {
+    text-align: left;
+}
+
+.card-ponto-solidario .btn-roxo {
+    width: 100%;
+    justify-content: center;
+}
+
+@media (min-width: 768px) {
+    #inicio.banner .botoes-banner .btn {
+        width: auto;
+    }
+
+    .voluntariado-lista {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .card-ponto-solidario .btn-roxo {
+        width: auto;
+    }
+}
