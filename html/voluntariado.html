@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Laços Solidários - Voluntariado</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Montserrat:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet" />
+
+    <link rel="stylesheet" href="../css/style_voluntariado.css" />
+    <link rel="stylesheet" href="../css/style_index.css" />
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="../js/acessibilidade.js"></script>
+</head>
+
+<body>
+
+    <header class="topo">
+        <div class="container topo-conteudo">
+            <a href="../index.html" class="logo">
+                <img src="../imgs/logo_fundo_transparente.png" alt="Logo Laços Solidários" />
+                <span class="logo-nome">Laços <span class="logo-sub">Solidários</span></span>
+            </a>
+
+            <nav class="menu">
+                <a href="../index.html">Início</a>
+                <a href="../html/pedidos.html">Pedidos</a>
+                <a href="../html/doacoes.html">Doações</a>
+                <a href="../html/voluntariado.html" class="ativo">Voluntariado</a>
+                <a href="../html/ongs.html">ONGs</a>
+                <a href="../html/sobre.html">Sobre</a>
+            </nav>
+
+            <div class="topo-acoes">
+                <button type="button" class="btn-icone-topo" aria-label="Notificações"
+                    onclick="mostrarMensagem('Notificações')">
+                    <i data-feather="bell"></i>
+                    <span class="ponto-notificacao"></span>
+                </button>
+                <button type="button" class="btn-icone-topo btn-perfil" aria-label="Meu perfil"
+                    onclick="mostrarMensagem('Meu Perfil')">
+                    <i data-feather="user"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- Banner principal -->
+        <section id="inicio" class="banner">
+            <span class="etiqueta">
+                AÇÃO COMUNITÁRIA
+            </span>
+
+            <h1>Voluntariado</h1>
+            <p>
+                Doe seu tempo e talento para transformar vidas perto
+                de você.
+            </p>
+
+            <div class="botoes-banner">
+                <button class="btn btn-laranja" onclick="mostrarMensagem('Quero ser Voluntário')">
+                    <i data-feather="heart"></i>
+                    Quero ser Voluntário
+                </button>
+            </div>
+        </section>
+
+        <!-- Localização e busca -->
+        <section class="busca-secao">
+            <div class="busca-topo">
+                <span class="busca-local">
+                    <i data-feather="navigation"></i>
+                    Buscando em: <strong>São Paulo, SP</strong>
+                </span>
+                <span class="busca-raio">Raio: 5 km</span>
+            </div>
+
+            <div class="busca-campo">
+                <i data-feather="search"></i>
+                <input type="text" id="campoBusca" placeholder="Buscar oportunidades ou bairros..."
+                    aria-label="Buscar trabalhos voluntários" />
+                <button class="busca-btn-filtro" type="button" aria-label="Filtrar resultados"
+                    onclick="mostrarMensagem('Filtros')">
+                    <i data-feather="sliders"></i>
+                </button>
+            </div>
+
+            <div class="filtros-rapidos" role="group" aria-label="Filtrar resultados por tipo de voluntariado">
+                <button type="button" class="chip-filtro ativo" data-filtro="todos">Todos</button>
+                <button type="button" class="chip-filtro" data-filtro="presencial">Presencial</button>
+                <button type="button" class="chip-filtro" data-filtro="remoto">Remoto</button>
+                <button type="button" class="chip-filtro" data-filtro="final-de-semana">Final de Semana</button>
+                <button type="button" class="chip-filtro" data-filtro="suporte-idosos">Suporte a Idosos</button>
+                <button type="button" class="chip-filtro" data-filtro="suporte-criancas">Suporte a Crianças</button>
+                <button type="button" class="chip-filtro" data-filtro="educacao">Educação</button>
+            </div>
+        </section>
+
+        <section class="secao">
+            <div class="secao-cabecalho">
+                <h2 class="secao-titulo">Oportunidades Próximas</h2>
+                <span class="contador-oportunidades">3 vagas</span>
+            </div>
+
+            <div class="voluntariado-lista">
+                <article class="card-oportunidade" data-categoria="presencial final-de-semana logistica">
+                    <div class="oportunidade-tags">
+                        <div class="tags-principais">
+                            <span class="tag-categoria tag-logistica">LOGÍSTICA</span>
+                            <span class="tag-categoria tag-presencial">PRESENCIAL</span>
+                        </div>
+                        <span class="tag-vagas">4 vagas</span>
+                    </div>
+                    <span class="tag-categoria tag-fds">FIM DE SEMANA</span>
+                    <h3>Apoio na Distribuição de Cestas</h3>
+                    <p class="oportunidade-descricao">Organização e entrega de alimentos para famílias cadastradas na região.</p>
+                    <p class="oportunidade-info"><i data-feather="map-pin"></i><span>Tatuapé, São Paulo (aprox. 1.5 km)</span></p>
+                    <p class="oportunidade-info"><i data-feather="clock"></i><span>Sábado, 09h às 13h</span></p>
+                    <button type="button" class="btn btn-laranja btn-candidatar" onclick="mostrarMensagem('Candidatar-se')">
+                        Candidatar-se
+                    </button>
+                </article>
+
+                <article class="card-oportunidade" data-categoria="presencial educacao">
+                    <div class="oportunidade-tags">
+                        <div class="tags-principais">
+                            <span class="tag-categoria tag-educacao">EDUCAÇÃO</span>
+                            <span class="tag-categoria tag-presencial">PRESENCIAL</span>
+                        </div>
+                        <span class="tag-vagas">2 vagas</span>
+                    </div>
+                    <h3>Reforço Escolar para Crianças</h3>
+                    <p class="oportunidade-descricao">Acompanhamento de tarefas e leitura para crianças do ensino fundamental.</p>
+                    <p class="oportunidade-info"><i data-feather="map-pin"></i><span>Vila Mariana, São Paulo (aprox. 2.2 km)</span></p>
+                    <p class="oportunidade-info"><i data-feather="clock"></i><span>Terças e Quintas, 14h às 16h</span></p>
+                    <button type="button" class="btn btn-laranja btn-candidatar" onclick="mostrarMensagem('Candidatar-se')">
+                        Candidatar-se
+                    </button>
+                </article>
+
+                <article class="card-oportunidade" data-categoria="presencial final-de-semana logistica">
+                    <div class="oportunidade-tags">
+                        <div class="tags-principais">
+                            <span class="tag-categoria tag-logistica">LOGÍSTICA</span>
+                            <span class="tag-categoria tag-presencial">PRESENCIAL</span>
+                        </div>
+                        <span class="tag-vagas">6 vagas</span>
+                    </div>
+                    <span class="tag-categoria tag-fds">FIM DE SEMANA</span>
+                    <h3>Triagem de Roupas e Agasalhos</h3>
+                    <p class="oportunidade-descricao">Separação por tamanho e higienização de doações recebidas no ponto.</p>
+                    <p class="oportunidade-info"><i data-feather="map-pin"></i><span>Mooca, São Paulo (aprox. 3.0 km)</span></p>
+                    <p class="oportunidade-info"><i data-feather="clock"></i><span>Domingo, 10h às 14h</span></p>
+                    <button type="button" class="btn btn-laranja btn-candidatar" onclick="mostrarMensagem('Candidatar-se')">
+                        Candidatar-se
+                    </button>
+                </article>
+            </div>
+        </section>
+
+        <!-- Cadastrar ONG -->
+    <section class="secao">
+      <div class="card-ponto-solidario">
+        <div class="ponto-info">
+          <div>
+            <h3>Sua ONG precisa de voluntários?</h3>
+            <p>Publique vagas e encontre apoio local.</p>
+          </div>
+        </div>
+
+        <button class="btn btn-roxo" onclick="mostrarMensagem('Divulgar Vagas')">
+            <i data-feather="volume-2"></i>
+            Divulgar Vagas
+        </button>
+      </div>
+    </section>
+
+
+        <footer class="rodape">
+            <p>Laços Solidários &copy; 2026 — Pequenos gestos, grandes transformações.</p>
+        </footer>
+
+        <!-- Navegação fixa inferior (mobile) -->
+        <nav class="nav-mobile" aria-label="Navegação principal mobile">
+            <a href="../index.html">
+                <i data-feather="home"></i>
+                <span>Início</span>
+            </a>
+            <a href="../html/pedidos.html">
+                <i data-feather="alert-triangle"></i>
+                <span>Pedidos</span>
+            </a>
+            <a href="../html/doacoes.html">
+                <i data-feather="gift"></i>
+                <span>Doações</span>
+            </a>
+            <a href="../html/voluntariado.html" class="ativo">
+                <i data-feather="heart"></i>
+                <span>Voluntariado</span>
+            </a>
+            <a href="../html/ongs.html">
+                <i data-feather="book-open"></i>
+                <span>ONGs</span>
+            </a>
+            <a href="../html/sobre.html">
+                <i data-feather="info"></i>
+                <span>Sobre</span>
+            </a>
+        </nav>
+
+        <script src="../js/script.js" defer></script>
+</body>
+
+</html>
