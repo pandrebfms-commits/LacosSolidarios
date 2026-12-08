@@ -66,7 +66,7 @@ O símbolo do **Laços Solidários** traduz o propósito da plataforma por meio 
 ---
 
 ## Estrutura de Pastas
-
++++++++
 ```text
 LacosSolidarios/
 ├── css/
