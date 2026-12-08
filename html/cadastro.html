@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Criar conta | Laços Solidários</title>
+
+    <link rel="stylesheet" href="../css/style_cadstro.css">
+    <link rel="stylesheet" href="../css/style_index.css">
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+
+    <header class="topo">
+        <div class="container topo-conteudo">
+            <a href="../index.html" class="logo">
+                <img src="../imgs/logo_fundo_transparente.png" alt="Logo Laços Solidários" />
+                <span class="logo-nome">Laços <span class="logo-sub">Solidários</span></span>
+            </a>
+
+            <a href="../index.html" class="voltar">
+                Voltar ao início
+            </a>
+
+    </header>
+
+
+    <!-- CONTEÚDO PRINCIPAL -->
+
+    <main class="container">
+
+        <!-- BANNER -->
+
+        <section class="banner">
+
+            <span class="banner-etiqueta">
+                FAÇA PARTE DA NOSSA REDE
+            </span>
+
+            <h1>
+                Um novo laço<br>
+                começa com você.
+            </h1>
+
+            <p>
+                Crie sua conta para oferecer ajuda ou encontrar apoio
+                perto de você.
+            </p>
+
+        </section>
+
+
+        <!-- CADASTRO -->
+
+        <section class="cadastro">
+
+            <div class="cadastro-titulo">
+
+                <h2>Crie sua conta</h2>
+
+                <p>
+                    É gratuito e leva só alguns minutos.
+                </p>
+
+            </div>
+
+
+            <form id="formCadastro">
+
+                <!-- NOME COMPLETO -->
+
+                <div class="campo">
+
+                    <label for="nome">
+                        Nome completo
+                    </label>
+
+                    <input type="text" id="nome" name="nome" placeholder="Como você se chama?" autocomplete="name"
+                        required>
+
+                </div>
+
+
+                <!-- E-MAIL -->
+
+                <div class="campo">
+
+                    <label for="email">
+                        E-mail
+                    </label>
+
+                    <input type="email" id="email" name="email" placeholder="seunome@exemplo.com" autocomplete="email"
+                        required>
+
+                </div>
+
+
+                <!-- CELULAR -->
+
+                <div class="campo">
+
+                    <label for="celular">
+                        Celular
+                    </label>
+
+                    <input type="tel" id="celular" name="celular" placeholder="(11) 99999-9999" autocomplete="tel"
+                        maxlength="15" required>
+
+                </div>
+
+
+                <!-- SENHA -->
+
+                <div class="campo">
+
+                    <label for="senha">
+                        Senha
+                    </label>
+
+                    <div class="senha-container">
+
+                        <input type="password" id="senha" name="senha" placeholder="Crie uma senha segura"
+                            autocomplete="new-password" minlength="8" required>
+
+                        <button type="button" id="mostrarSenha" class="mostrar-senha">
+                            Mostrar
+                        </button>
+
+                    </div>
+
+                    <small class="ajuda">
+                        Use pelo menos 8 caracteres, com letras e números.
+                    </small>
+
+                </div>
+
+
+                <!-- CIDADE E ESTADO -->
+
+                <div class="localizacao">
+
+                    <div class="campo">
+
+                        <label for="cidade">
+                            Cidade
+                        </label>
+
+                        <input type="text" id="cidade" name="cidade" placeholder="Sua cidade"
+                            autocomplete="address-level2" required>
+
+                    </div>
+
+                    <div class="campo campo-estado">
+
+                        <label for="estado">
+                            Estado
+                        </label>
+
+                        <select id="estado" name="estado" required>
+
+                            <option value="" disabled selected>
+                                UF
+                            </option>
+
+                            <option value="AC">AC</option>
+                            <option value="AL">AL</option>
+                            <option value="AP">AP</option>
+                            <option value="AM">AM</option>
+                            <option value="BA">BA</option>
+                            <option value="CE">CE</option>
+                            <option value="DF">DF</option>
+                            <option value="ES">ES</option>
+                            <option value="GO">GO</option>
+                            <option value="MA">MA</option>
+                            <option value="MT">MT</option>
+                            <option value="MS">MS</option>
+                            <option value="MG">MG</option>
+                            <option value="PA">PA</option>
+                            <option value="PB">PB</option>
+                            <option value="PR">PR</option>
+                            <option value="PE">PE</option>
+                            <option value="PI">PI</option>
+                            <option value="RJ">RJ</option>
+                            <option value="RN">RN</option>
+                            <option value="RS">RS</option>
+                            <option value="RO">RO</option>
+                            <option value="RR">RR</option>
+                            <option value="SC">SC</option>
+                            <option value="SP">SP</option>
+                            <option value="SE">SE</option>
+                            <option value="TO">TO</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- AVISO DE PRIVACIDADE -->
+
+                <div class="aviso-privacidade">
+
+                    <strong>
+                        Seus dados merecem cuidado.
+                    </strong>
+
+                    <p>
+                        Seu telefone e endereço não ficam públicos.
+                    </p>
+
+                </div>
+
+
+                <!-- TERMOS DE USO -->
+
+                <div class="termos">
+
+                    <input type="checkbox" id="aceitarTermos" name="aceitarTermos" required>
+
+                    <label for="aceitarTermos">
+
+                        Li e aceito os
+
+                        <a href="termos.html" target="_blank">
+                            Termos de Uso
+                        </a>
+
+                        e a
+
+                        <a href="privacidade.html" target="_blank">
+                            Política de Privacidade
+                        </a>.
+
+                    </label>
+
+                </div>
+
+
+                <!-- BOTÃO -->
+
+                <button type="submit" class="botao-cadastro">
+                    Criar minha conta
+                </button>
+
+
+                <!-- MENSAGEM -->
+
+                <p id="mensagem" class="mensagem" role="status"></p>
+
+            </form>
+
+
+            <!-- LOGIN -->
+
+            <div class="login">
+
+                <p>
+                    Já tem uma conta?
+
+                    <a href="login.html">
+                        Entrar
+                    </a>
+                </p>
+
+                <span>
+                    Juntos, transformamos a nossa vizinhança.
+                </span>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="../js/cadastro.js"></script>
+
+</body>
+
+</html>
